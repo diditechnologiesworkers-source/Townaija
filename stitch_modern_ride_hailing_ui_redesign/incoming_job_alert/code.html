@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>GoDriver | Incoming Job Alert</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#565e74",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-bright": "#2c3a4c",
+                    "background": "#051424",
+                    "surface-container-lowest": "#010f1f",
+                    "on-tertiary-container": "#738298",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "primary-container": "#0f172a",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "tertiary-fixed": "#d5e3fd",
+                    "surface-dim": "#051424",
+                    "tertiary": "#b9c7e0",
+                    "on-surface": "#d4e4fa",
+                    "on-primary": "#283044",
+                    "on-secondary-fixed": "#231b00",
+                    "surface-tint": "#bec6e0",
+                    "on-secondary": "#3c2f00",
+                    "on-primary-container": "#798098",
+                    "secondary-container": "#eec200",
+                    "on-error": "#690005",
+                    "surface-variant": "#273647",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "on-tertiary": "#233144",
+                    "error": "#ffb4ab",
+                    "surface-container": "#122131",
+                    "on-secondary-container": "#645000",
+                    "surface-container-highest": "#273647",
+                    "surface-container-low": "#0d1c2d",
+                    "primary-fixed": "#dae2fd",
+                    "primary": "#bec6e0",
+                    "on-surface-variant": "#c6c6cd",
+                    "inverse-on-surface": "#233143",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#1c2b3c",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary": "#ffe083",
+                    "secondary-fixed": "#ffe083",
+                    "on-secondary-fixed-variant": "#574500",
+                    "outline-variant": "#45464d",
+                    "on-background": "#d4e4fa",
+                    "tertiary-container": "#09182a",
+                    "surface": "#051424",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed-dim": "#eec200",
+                    "outline": "#909097",
+                    "inverse-surface": "#d4e4fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "xl": "32px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .timer-svg {
+            transform: rotate(-90deg);
+        }
+        
+        .timer-circle {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .map-gradient-overlay {
+            background: radial-gradient(circle at center, transparent 0%, rgba(5, 20, 36, 0.4) 100%);
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes pulse-white {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+        .pulse-marker {
+            animation: pulse-white 2s infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-hidden">
+<!-- Map Canvas (Background Layer) -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover grayscale brightness-[0.4] contrast-125" data-alt="A highly detailed dark-themed vector map of a dense urban environment at night. The map features deep slate-800 roads cutting through navy blue city blocks, with water bodies in a rich deep midnight navy. Small, glowing accent yellow markers represent active tow trucks, casting a soft ambient light on the surrounding grid. The overall atmosphere is premium, technologically advanced, and clean, using a minimal color palette of blacks, grays, and yellows." data-location="Lagos, Nigeria" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVwRNoG0oWrSHd3Qyqn552lNKLN7YlrNvI62O63DjRIr6iwIl5tFursE08G5HzGTa2RTi7G0-eMbN3naVk3XgDNcQq0RKZ8jplSrz6RilyL9IBxcbTWP8vvamWPulevuPiVWYOhu5UdEExhO99yb8-ko80Wwi2e83NR1YHhzspWqt_BCtCDe8uMNB9YcDAfjIGV3gAu9-nYpqhRdtV1Qr8j68Pn9LMwK7Jms79bCPdNZP5jvRkzC9KcBHy6wxqFbLOAI026NTopYI"/>
+<div class="absolute inset-0 map-gradient-overlay"></div>
+<!-- Interactive Marker Example -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative">
+<div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(250,204,21,0.4)] z-10 relative">
+<span class="material-symbols-outlined text-primary-container text-sm">local_shipping</span>
+</div>
+<div class="absolute inset-0 bg-white rounded-full pulse-marker"></div>
+</div>
+</div>
+</div>
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-secondary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a confident driver in his late 30s with a friendly expression. The lighting is soft and cinematic, highlighting facial features against a dark, slightly blurred cockpit background. The image maintains a premium, high-contrast aesthetic consistent with the midnight pulse design system, using deep shadows and subtle warm highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2dCSjMbnmmMHHNvyfj4PBAGw7JJy2ki-vI5yQgtIpovbvTMysNhG1l9YrF5DTyUUtqEFl3u9UWdwd-FC-7m-FIh04vKgz6gelnL2lsg-JDadpDbRg0P4MAbOOtwAlaTfEc-E9Ipw_rOrG75vPMAfGfmc6-v9iVK1XaHov9DhWen2VlqwAbUn0s7NkjfK44JHQFf6mt_FxvPlsuzBISQo5VZeYdFOi5ckNNmxbCGrzWzjAkLAqY5k3qvFMNp3fAQPAd6dpl_jsa2A"/>
+</div>
+<span class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">GoDriver</span>
+</div>
+<div class="p-xs rounded-full hover:bg-surface-variant/50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</div>
+</header>
+<!-- JOB ALERT OVERLAY -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center px-container-margin animate-in fade-in duration-500" id="job-overlay">
+<div class="absolute inset-0 bg-background/60 backdrop-blur-sm"></div>
+<div class="relative w-full max-w-md glass-panel rounded-[32px] p-lg shadow-2xl flex flex-col items-center">
+<!-- Header/Type -->
+<div class="w-full flex justify-between items-start mb-md">
+<div>
+<span class="px-sm py-1 bg-secondary-container/20 text-secondary rounded-full font-label-lg text-label-lg tracking-wider mb-xs inline-block">
+                        NEW REQUEST
+                    </span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">New Tow Request</h2>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Est. Earnings</p>
+<p class="font-title-lg text-title-lg text-secondary">₦8,500</p>
+</div>
+</div>
+<!-- Visual Countdown -->
+<div class="relative w-48 h-48 mb-lg">
+<svg class="timer-svg w-full h-full" viewbox="0 0 100 100">
+<circle class="stroke-surface-variant" cx="50" cy="50" fill="transparent" r="45" stroke-width="6"></circle>
+<circle class="timer-circle stroke-secondary" cx="50" cy="50" fill="transparent" id="timer-progress" r="45" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-xl text-headline-xl text-on-surface" id="countdown-text">15</span>
+<span class="font-label-md text-label-md text-on-surface-variant">seconds</span>
+</div>
+</div>
+<!-- Details Card -->
+<div class="w-full bg-surface-container-high rounded-2xl p-md mb-xl border border-white/5">
+<div class="flex items-center gap-md mb-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">distance</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Distance to Pickup</p>
+<p class="text-body-lg font-body-lg text-on-surface">2.4 km <span class="text-label-md text-secondary ml-xs">(~8 mins)</span></p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Pickup Address</p>
+<p class="text-body-lg font-body-lg text-on-surface leading-snug">42 Admiralty Way, Lekki Phase 1, Lagos</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-sm">
+<button class="w-full py-md bg-secondary text-primary-container font-headline-lg-mobile text-body-lg rounded-xl shadow-[0_8px_20px_rgba(250,204,21,0.3)] active:scale-[0.98] transition-transform flex items-center justify-center gap-sm" onclick="handleAccept()">
+                    Accept Job
+                </button>
+<button class="w-full py-md border border-outline text-on-surface font-label-lg text-label-lg rounded-xl hover:bg-white/5 active:scale-[0.98] transition-transform" onclick="handleDecline()">
+                    Decline
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe bg-surface/90 dark:bg-surface/90 backdrop-blur-xl border-t border-white/5 shadow-xl rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="text-label-md font-label-md">Jobs</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md">Earnings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Countdown Timer Logic
+        let timeLeft = 15;
+        const totalTime = 15;
+        const countdownText = document.getElementById('countdown-text');
+        const progressCircle = document.getElementById('timer-progress');
+        const overlay = document.getElementById('job-overlay');
+        
+        const circumference = 2 * Math.PI * 45; // 2 * pi * r
+        progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            countdownText.innerText = timeLeft;
+            
+            const offset = circumference - (timeLeft / totalTime) * circumference;
+            progressCircle.style.strokeDashoffset = offset;
+
+            if (timeLeft <= 3) {
+                progressCircle.classList.replace('stroke-secondary', 'stroke-error');
+                countdownText.classList.add('text-error');
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                handleDecline();
+            }
+        }, 1000);
+
+        function handleAccept() {
+            clearInterval(timer);
+            const btn = event.currentTarget;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Connecting...';
+            setTimeout(() => {
+                alert('Job Accepted! Navigating to pickup...');
+                overlay.classList.add('scale-110', 'opacity-0');
+                setTimeout(() => overlay.remove(), 300);
+            }, 800);
+        }
+
+        function handleDecline() {
+            clearInterval(timer);
+            overlay.classList.add('scale-90', 'opacity-0');
+            setTimeout(() => {
+                overlay.remove();
+            }, 300);
+        }
+        
+        // Haptic feel on buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (window.navigator.vibrate) window.navigator.vibrate(20);
+            });
+        });
+    </script>
+</body></html>

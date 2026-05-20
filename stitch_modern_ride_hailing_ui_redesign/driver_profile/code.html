@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "secondary-fixed": "#ffe083",
+                        "tertiary-container": "#09182a",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#eec200",
+                        "surface-container-low": "#0d1c2d",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-surface": "#d4e4fa",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-container": "#122131",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#45464d",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-fixed": "#dae2fd",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface": "#051424",
+                        "on-secondary": "#3c2f00",
+                        "background": "#051424",
+                        "tertiary": "#b9c7e0",
+                        "surface-container-high": "#1c2b3c",
+                        "surface-bright": "#2c3a4c",
+                        "outline": "#909097",
+                        "surface-tint": "#bec6e0",
+                        "inverse-surface": "#d4e4fa",
+                        "surface-container-lowest": "#010f1f",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#645000",
+                        "on-primary-container": "#798098",
+                        "surface-variant": "#273647",
+                        "primary": "#bec6e0",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-background": "#d4e4fa",
+                        "surface-container-highest": "#273647",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary": "#283044",
+                        "secondary-container": "#eec200",
+                        "on-tertiary-container": "#738298",
+                        "on-tertiary": "#233144",
+                        "secondary": "#ffe083",
+                        "on-secondary-fixed": "#231b00",
+                        "inverse-on-surface": "#233143",
+                        "surface-dim": "#051424",
+                        "primary-container": "#0f172a",
+                        "inverse-primary": "#565e74"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "container-margin": "20px",
+                        "sm": "12px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .active-scale:active {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
+        }
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl text-primary dark:text-primary flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50 border-b border-white/5 shadow-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img alt="Marcus T." class="w-full h-full object-cover" data-alt="A professional and friendly portrait of a mature male driver named Marcus, wearing a clean polo shirt, looking confidently at the camera. The lighting is warm and cinematic, suggesting a high-end service environment. The background is a softly blurred urban setting at dusk, incorporating deep navy and vibrant amber tones to match a premium logistics brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz_794Zj_8QRhkRKLaQxpufmDeY8Xj19xQ58honqP3x5E0O3T9piWAzK71lDnCccqNKp38en9WEv5n759_wvqIJNnHJ80gIyqDRfXv9s7SBrEn_2jnjDqSldH_8YyUO5IHkhlanb9p3yE03i3siX7zo96ZTqwvaSAQGA7vYKfZjru8ngDNZSAf9nDZnHTxuso_2_nTs9XVcPV6QrJmJ6zlE2bXq_AREOVkh-1E7b-NbV23wW0INnSZkrYBknYr8o0xSCtsFh8ZdnE"/>
+</div>
+<span class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">Tow Naija</span>
+</div>
+<button class="material-symbols-outlined p-2 hover:bg-surface-variant/50 rounded-full active:scale-95 duration-100">notifications</button>
+</header>
+<main class="flex-grow px-container-margin py-lg space-y-lg pb-32">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center text-center space-y-md">
+<div class="relative">
+<div class="w-24 h-24 rounded-full overflow-hidden border-4 border-secondary shadow-2xl">
+<img alt="Marcus T." class="w-full h-full object-cover" data-alt="A detailed close-up portrait of a professional African driver with a kind smile, set against a blurred background of a modern tow truck and city lights at night. The image uses a rich dark palette with sharp gold and yellow accents, emphasizing a high-energy, authoritative, and premium logistics service vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtGOZxOo2ixlKP8-kGZT8OWkmvGurFRMxN5rLNCVaRTWPNuF-keRZ5ZqTrUq0ZFtYw3iLaV9GEU3_qzFtlKQiVhNBPlE2PcS_1waRI131tyu-AzNBp07s6hgBU0V_qmWPJwDPGo3bFaNo1DdSnPhaL6jPe8XLtlzgyZY59m0yHATq92wlWfCxQaIQrwUYt2o1YtiMt6ujZ8ny5RWdWIygPtZ_Cf_-CaRFJnVGgNN2KSWJjM0gBPuFXX0KIHIAHsc-hSgwoWdTdTKg"/>
+</div>
+<div class="absolute -bottom-2 right-0 bg-secondary text-on-secondary px-3 py-1 rounded-full text-label-md font-bold shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                    4.9
+                </div>
+</div>
+<div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">Marcus T.</h1>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary-container/20 text-secondary border border-secondary/30 rounded-full mt-2">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-lg font-label-lg">Elite Driver</span>
+</div>
+</div>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-md">
+<div class="glass-card p-md rounded-xl flex flex-col justify-center items-center text-center">
+<span class="text-on-surface-variant text-label-md font-label-md mb-1 uppercase tracking-wider">Total Trips</span>
+<span class="text-title-lg font-title-lg text-secondary">1,240</span>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-center items-center text-center">
+<span class="text-on-surface-variant text-label-md font-label-md mb-1 uppercase tracking-wider">Member Since</span>
+<span class="text-title-lg font-title-lg text-secondary">Oct 2022</span>
+</div>
+</section>
+<!-- Actionable List Items -->
+<section class="space-y-sm">
+<div class="text-on-surface-variant text-label-lg font-label-lg px-2 mb-2 uppercase tracking-widest opacity-60">Account Settings</div>
+<!-- List Container -->
+<div class="glass-card rounded-2xl overflow-hidden">
+<button class="w-full flex items-center justify-between p-lg hover:bg-surface-variant/30 transition-colors border-b border-white/5 active-scale">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<span class="text-body-md font-semibold">Personal Information</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-lg hover:bg-surface-variant/30 transition-colors border-b border-white/5 active-scale">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<span class="text-body-md font-semibold">Vehicle Management</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-lg hover:bg-surface-variant/30 transition-colors border-b border-white/5 active-scale">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<span class="text-body-md font-semibold">Payout Methods</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-lg hover:bg-surface-variant/30 transition-colors border-b border-white/5 active-scale">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">monitoring</span>
+</div>
+<span class="text-body-md font-semibold">Performance Stats</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-lg hover:bg-surface-variant/30 transition-colors active-scale">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">help</span>
+</div>
+<span class="text-body-md font-semibold">Help &amp; Support</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Sign Out Button -->
+<section class="pt-md">
+<button class="w-full py-lg rounded-2xl bg-error-container/20 text-error border border-error/20 font-bold text-body-lg flex items-center justify-center gap-2 hover:bg-error-container/40 transition-all active-scale">
+<span class="material-symbols-outlined">logout</span>
+                Sign Out
+            </button>
+<p class="text-center text-label-md text-on-surface-variant opacity-40 mt-md">Version 2.4.1 (Build 890)</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface/90 dark:bg-surface/90 backdrop-blur-xl fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe rounded-t-xl border-t border-white/5 shadow-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-md font-label-md">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Ripple effect on buttons
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('click', function(e) {
+                // Logic for subtle atmospheric feedback can go here
+            });
+        });
+
+        // Dynamic background ambient effect
+        const body = document.body;
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            body.style.background = `radial-gradient(circle at ${x}% ${y}%, #0F172A 0%, #051424 50%)`;
+        });
+    </script>
+</body></html>

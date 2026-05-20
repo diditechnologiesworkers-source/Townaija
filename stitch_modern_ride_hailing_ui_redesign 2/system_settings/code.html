@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tow Naija Admin Console - System Settings</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#4d4635",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#0e1c2d",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "primary-container": "#fcd34d",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-container": "#c7d7ff",
+                        "on-secondary-container": "#556477",
+                        "on-secondary-fixed-variant": "#3a485a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ffe086",
+                        "on-primary-fixed": "#231b00",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d0c6ae",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "inverse-surface": "#2d3133",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-background": "#191c1e",
+                        "secondary": "#515f72",
+                        "background": "#f7f9fb",
+                        "secondary-container": "#d2e1f7",
+                        "error": "#ba1a1a",
+                        "tertiary": "#005ac2",
+                        "surface-tint": "#735c00",
+                        "inverse-primary": "#eac33e",
+                        "on-surface": "#191c1e",
+                        "on-primary-container": "#715b00",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#0059c0",
+                        "surface-dim": "#d8dadc",
+                        "primary": "#735c00",
+                        "primary-fixed-dim": "#eac33e",
+                        "on-primary-fixed-variant": "#574500",
+                        "secondary-fixed": "#d5e4fa",
+                        "outline": "#7f7662"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "container-padding": "24px",
+                        "gutter-md": "16px",
+                        "table-cell-padding": "12px 16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "data-tabular": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            width: 24px;
+            height: 24px;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .input-focus:focus {
+            border-color: #fcd34d;
+            box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.3);
+            outline: none;
+        }
+        /* Custom scrollbar for data tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-40 flex flex-col border-r border-outline-variant/10 bg-on-secondary-fixed text-primary-container">
+<div class="p-6 flex flex-col gap-1">
+<span class="text-title-sm font-title-sm font-bold text-white uppercase tracking-wider">Tow Naija</span>
+<span class="text-label-md font-label-md text-on-secondary-fixed-variant">Admin Console</span>
+</div>
+<nav class="flex-1 flex flex-col mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-lg font-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-label-lg font-label-lg">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-lg font-label-lg">Drivers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-lg font-label-lg">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-white border-l-4 border-primary-container" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-lg font-label-lg">Account &amp; Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-3 px-2 py-3 hover:bg-on-secondary-fixed-variant rounded transition-colors cursor-pointer">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="Guy Hawkins Admin Profile" data-alt="A professional headshot of a middle-aged man with short dark hair and a confident, friendly expression. He is wearing a crisp corporate shirt, and the background is a blurred office setting with cool blue and grey tones, conveying a high-end corporate atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG2JZmRnzqGXeVAEIf6Hyg1Bv5cD2O69WlKTZUn-6nmyYIQ8e4jHje91wuDCfsWbVdJ61mZWdjuUwBEmBLmqwjuIyb5DnveN-eJOFcrYkFURj9Fffu5UCDsaH39Mc2mshH3XabEnusMh_tzVUtDiabHssNLvo2NixaEc1dnxOmU84btosRbPVdb212V74XC5t4lG9byONDLYyrJXlVHoX24mcfGwHciSYvGmfijf646UpSS344PA_tes9h1tIXJn2mBKkgwHU4NvA"/>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-white">Guy Hawkins</span>
+<span class="text-label-md font-label-md text-on-secondary-fixed-variant">Super Admin</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas Area -->
+<main class="flex-1 ml-[260px] flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-30 w-full flex justify-between items-center h-16 px-container-padding bg-background border-b border-surface-container-highest">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant/30 rounded font-body-md text-body-md input-focus transition-all" placeholder="Search parameters..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<h1 class="text-headline-md font-headline-md text-on-surface">System Settings</h1>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-container-padding flex flex-col gap-8 max-w-7xl">
+<!-- Bento Grid Section: Pricing & Quick Stats -->
+<section class="canvas-grid">
+<!-- Pricing Parameters Card -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-lg p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="text-title-sm font-title-sm text-on-surface">Pricing Parameters</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Global rates for towing and roadside assistance services.</p>
+</div>
+<span class="px-3 py-1 bg-secondary-container text-on-tertiary-fixed-variant text-label-md font-label-md rounded-full">Last updated: 2h ago</span>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+<div class="flex flex-col gap-2">
+<label class="text-label-lg font-label-lg text-on-surface uppercase tracking-tight">Base Fare (Flat Rate)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-data-tabular">₦</span>
+<input class="w-full h-11 pl-8 pr-4 bg-white border border-outline-variant rounded font-data-tabular text-body-md input-focus" type="number" value="15000"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-lg font-label-lg text-on-surface uppercase tracking-tight">Per Kilometer Rate</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-data-tabular">₦</span>
+<input class="w-full h-11 pl-8 pr-4 bg-white border border-outline-variant rounded font-data-tabular text-body-md input-focus" type="number" value="450"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-lg font-label-lg text-on-surface uppercase tracking-tight">Service Commission (%)</label>
+<div class="relative">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-data-tabular">%</span>
+<input class="w-full h-11 px-4 bg-white border border-outline-variant rounded font-data-tabular text-body-md input-focus" type="number" value="15"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-lg font-label-lg text-on-surface uppercase tracking-tight">Cancellation Fee</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-data-tabular">₦</span>
+<input class="w-full h-11 pl-8 pr-4 bg-white border border-outline-variant rounded font-data-tabular text-body-md input-focus" type="number" value="2500"/>
+</div>
+</div>
+<div class="md:col-span-2 mt-4 flex justify-end gap-4">
+<button class="px-6 py-2 border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors rounded" type="button">Discard Changes</button>
+<button class="px-8 py-2 bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold hover:brightness-95 transition-all shadow-sm rounded" type="submit">Save Pricing</button>
+</div>
+</form>
+</div>
+<!-- Live Monitoring Sidebar Card -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-4">
+<div class="bg-on-secondary-fixed text-white rounded-lg p-6 flex flex-col justify-between aspect-video lg:aspect-auto h-full">
+<div>
+<span class="text-label-md font-label-md text-primary-container uppercase tracking-widest">Revenue Forecast</span>
+<h3 class="text-headline-md font-headline-md mt-2">₦ 12.4M</h3>
+<p class="text-body-sm font-body-sm text-secondary-fixed-dim mt-1">Projected weekly revenue based on current rates.</p>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-md font-label-md opacity-60">Avg. Margin</span>
+<span class="text-title-sm font-title-sm text-primary-fixed">14.2%</span>
+</div>
+<span class="material-symbols-outlined text-primary-fixed" style="font-size: 40px;">trending_up</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Areas Section -->
+<section class="bg-white border border-outline-variant rounded-lg overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<h2 class="text-title-sm font-title-sm text-on-surface">Service Areas &amp; Geo-fencing</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Manage active zones and regional surcharge multipliers.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-on-secondary-fixed text-white font-label-lg text-label-lg rounded hover:bg-on-secondary-fixed-variant transition-all">
+<span class="material-symbols-outlined text-sm">add_location</span>
+                        Add New Area
+                    </button>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Region Name</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Active Drivers</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Demand Multiplier</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tertiary-container/30 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">map</span>
+</div>
+<div>
+<div class="text-body-md font-semibold text-on-surface">Lagos Island</div>
+<div class="text-label-md text-on-surface-variant">Zone A - High Demand</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-body-md">142</td>
+<td class="px-6 py-4 font-data-tabular text-body-md">1.5x</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Operational</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary-container/30 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">map</span>
+</div>
+<div>
+<div class="text-body-md font-semibold text-on-surface">Abuja Central</div>
+<div class="text-label-md text-on-surface-variant">Zone B - Standard</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-body-md">86</td>
+<td class="px-6 py-4 font-data-tabular text-body-md">1.0x</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Operational</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-error-container/30 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-error">map</span>
+</div>
+<div>
+<div class="text-body-md font-semibold text-on-surface">Port Harcourt</div>
+<div class="text-label-md text-on-surface-variant">Zone C - Restricted</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-body-md">0</td>
+<td class="px-6 py-4 font-data-tabular text-body-md">0.0x</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Maintenance</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Admin Management Section -->
+<section class="canvas-grid">
+<div class="col-span-12 md:col-span-6 bg-white border border-outline-variant rounded-lg p-6">
+<h2 class="text-title-sm font-title-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+                        Access Control
+                    </h2>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded">
+<div class="flex flex-col">
+<span class="text-body-md font-semibold">Two-Factor Authentication</span>
+<span class="text-label-md text-on-surface-variant">Mandatory for all admin level logins.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded">
+<div class="flex flex-col">
+<span class="text-body-md font-semibold">IP Whitelisting</span>
+<span class="text-label-md text-on-surface-variant">Restrict access to specific office networks.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 bg-white border border-outline-variant rounded-lg p-6">
+<h2 class="text-title-sm font-title-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">group</span>
+                        Admin Personnel
+                    </h2>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3 p-3 border border-outline-variant/30 rounded hover:border-primary-container transition-all cursor-pointer">
+<img alt="Admin Profile" class="w-10 h-10 rounded-full" data-alt="A portrait of a young professional woman with a confident smile, wearing a modern blazer. The lighting is soft and natural, suggesting a creative office environment with warm, neutral tones in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArbj7-CNHOaGY4m1FVq3HVbxkpOyky272OzNvsbHvXMF3lAJqNUwV8yJKA_RClzNX6xgohDJvHjDaoDI-Vzn7WtF3uaupi7afhPsJgnBt-3IavfMFkkc72duycz_a0ZTw-27KAwZ8meUn96WQ0c_gONtBA1jaoKnbM6kvN-AHISMU7gvuPNxxHjIB-6yJIq7uwFGGi8rraG9HSylT2XGQhX7z89to4aSRtwSzHMN3Kta6XC_lz4VCZIykvp9ueB2Do4KsEBWXNJoY"/>
+<div class="flex-1">
+<div class="text-body-md font-semibold">Eleanor Saenz</div>
+<div class="text-label-md text-on-surface-variant">Operations Manager</div>
+</div>
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold rounded uppercase">Editor</span>
+</div>
+<div class="flex items-center gap-3 p-3 border border-outline-variant/30 rounded hover:border-primary-container transition-all cursor-pointer">
+<img alt="Admin Profile" class="w-10 h-10 rounded-full" data-alt="A portrait of a senior tech professional, a man with glasses and a distinguished look, set against a clean, minimalist studio background. The style is sharp and corporate, using a palette of whites and soft greys with high-contrast lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB-nvoPUjhIxnYp-Gs8UQP15ks9ruiD3p3GC3smDe7wpyuS-mlmT1BaLISYmWSTUIpq4BCO6CeFJSfagirWl57jiC5lzrpJ4_ht1Yq0Qw1v2tOjrW2syMJibtgqnAOe_yfJIkpeNVvU28N-NS4amnwZraGcEycoI8xb5GoxPqNM5xlg_f0qlJGpmUrKNrlEs503IRA76cX0GqxUBkNEt_9HGRthabhSAeBQBxZCym5NQLh-kfuQZjmMDgDBUXlxZ2z7Z4A40j9f_0"/>
+<div class="flex-1">
+<div class="text-body-md font-semibold">Courtney Wilson</div>
+<div class="text-label-md text-on-surface-variant">Finance Lead</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded uppercase">Viewer</span>
+</div>
+<button class="w-full mt-2 py-2 border-2 border-dashed border-outline-variant text-on-surface-variant font-label-lg text-label-lg rounded hover:bg-surface-container-low transition-all">
+                            + Invite New Admin
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB (Shared Component - Conditional) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+</button>
+<script>
+        // Micro-interactions for form inputs
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('ring-2', 'ring-primary-container/30');
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('ring-2', 'ring-primary-container/30');
+            });
+        });
+
+        // Toggle simulation for switches
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                console.log('Setting updated: ' + this.checked);
+            });
+        });
+    </script>
+</body></html>

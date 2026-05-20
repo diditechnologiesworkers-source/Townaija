@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoDriver | Payout &amp; Bank Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed": "#ffe083",
+                    "tertiary-container": "#09182a",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#eec200",
+                    "surface-container-low": "#0d1c2d",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-surface-variant": "#c6c6cd",
+                    "on-surface": "#d4e4fa",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-container": "#122131",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#45464d",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface": "#051424",
+                    "on-secondary": "#3c2f00",
+                    "background": "#051424",
+                    "tertiary": "#b9c7e0",
+                    "surface-container-high": "#1c2b3c",
+                    "surface-bright": "#2c3a4c",
+                    "outline": "#909097",
+                    "surface-tint": "#bec6e0",
+                    "inverse-surface": "#d4e4fa",
+                    "surface-container-lowest": "#010f1f",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#645000",
+                    "on-primary-container": "#798098",
+                    "surface-variant": "#273647",
+                    "primary": "#bec6e0",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-background": "#d4e4fa",
+                    "surface-container-highest": "#273647",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary": "#283044",
+                    "secondary-container": "#eec200",
+                    "on-tertiary-container": "#738298",
+                    "on-tertiary": "#233144",
+                    "secondary": "#ffe083",
+                    "on-secondary-fixed": "#231b00",
+                    "inverse-on-surface": "#233143",
+                    "surface-dim": "#051424",
+                    "primary-container": "#0f172a",
+                    "inverse-primary": "#565e74"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "sm": "12px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .midnight-pulse {
+            position: relative;
+            overflow: hidden;
+        }
+        .midnight-pulse::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(250, 204, 21, 0.03) 0%, transparent 70%);
+            animation: pulse-slow 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-md flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="Driver Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a confident male driver in a dark, modern vehicle interior. The lighting is moody and cinematic with soft blue and yellow highlights reflecting off the dashboard surfaces. The background is softly blurred to emphasize the driver's friendly yet professional expression. The overall aesthetic is sleek and high-tech, fitting a premium ride-hailing service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFswOQ6YMT-yFDnEEd7ri1ano80efM7lCpmr6IfCxmJNTjwcZGNeJ-_66UnmET7h5PhqRWJWCzpz66Axo_SbRni8dAHwHNlEwzAImNDo7kZl411Xgka4FPdEYLy9iOWIRa6rlcUipNuSICXdybXj9Uqb00tejXTPpWGBuVXy3q92BwUhOx7Ul2DrCRGGexqt_YK2XtYv13Y0Rm_922w1bPb4tHR4ix2DSXx5tsjEhdOQ-t46L9uKZ3YuNXnu6z0Ydk83qyjD2l8uQ"/>
+</div>
+<h1 class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">GoDriver</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="px-container-margin pt-xl max-w-2xl mx-auto space-y-xl midnight-pulse">
+<!-- Payout Overview Header -->
+<section class="space-y-xs">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">Payout Settings</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage how and when you receive your earnings.</p>
+</section>
+<!-- Current Linked Bank Card -->
+<div class="glass-card rounded-xl p-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-secondary-container/20 text-secondary px-3 py-1 rounded-full text-label-md font-label-md border border-secondary/20">
+                    Primary
+                </span>
+</div>
+<div class="flex items-start gap-md mb-lg">
+<div class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<div>
+<h3 class="text-title-lg font-title-lg text-on-surface">Chase Manhattan</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Checking •••• 8842</p>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-white/5 pt-md">
+<button class="text-primary font-label-lg text-label-lg flex items-center gap-xs hover:underline">
+                    Edit Details
+                </button>
+<div class="flex gap-xs items-center text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-label-md font-label-md">Verified</span>
+</div>
+</div>
+</div>
+<!-- Payout Schedule Selection -->
+<section class="space-y-md">
+<h4 class="text-label-lg font-label-lg text-on-surface-variant uppercase tracking-widest">Payout Schedule</h4>
+<div class="grid gap-md">
+<!-- Weekly Option -->
+<label class="relative flex items-center justify-between p-lg glass-card rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors group">
+<div class="flex gap-md items-center">
+<div class="w-6 h-6 rounded-full border-2 border-primary flex items-center justify-center p-1 group-hover:border-secondary transition-colors">
+<div class="w-full h-full bg-secondary rounded-full"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-body-md font-body-md text-on-surface font-semibold">Weekly</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Every Tuesday morning</span>
+</div>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface-variant">Free</span>
+<input checked="" class="hidden" name="payout_type" type="radio"/>
+</label>
+<!-- Instant Option -->
+<label class="relative flex items-center justify-between p-lg glass-card rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors group border border-secondary/10">
+<div class="flex gap-md items-center">
+<div class="w-6 h-6 rounded-full border-2 border-outline flex items-center justify-center p-1 group-hover:border-primary transition-colors">
+<div class="w-full h-full bg-transparent rounded-full"></div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-xs">
+<span class="text-body-md font-body-md text-on-surface font-semibold">Instant Payout</span>
+<span class="material-symbols-outlined text-secondary text-sm">bolt</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">Receive in minutes</span>
+</div>
+</div>
+<span class="text-label-lg font-label-lg text-secondary">1.5% Fee</span>
+<input class="hidden" name="payout_type" type="radio"/>
+</label>
+</div>
+</section>
+<!-- Actions -->
+<div class="space-y-md pt-md">
+<button class="w-full py-4 bg-secondary text-on-secondary font-bold rounded-xl flex items-center justify-center gap-sm active:scale-95 transition-transform shadow-lg shadow-secondary/10">
+<span class="material-symbols-outlined">add_circle</span>
+                Add New Bank Account
+            </button>
+<!-- Security Note -->
+<div class="flex gap-md p-md bg-surface-container-lowest/50 rounded-lg items-center">
+<span class="material-symbols-outlined text-outline text-2xl">security</span>
+<p class="text-label-md font-label-md text-on-surface-variant leading-relaxed">
+                    Your banking information is protected by 256-bit bank-level encryption. We never store your full account details on our local servers.
+                </p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe bg-surface/90 dark:bg-surface/90 backdrop-blur-xl border-t border-white/5 shadow-xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-md font-label-md">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple logic to handle radio button visual state
+        document.querySelectorAll('label[name="payout_type_label"]').forEach(label => {
+            label.addEventListener('click', () => {
+                // This is a simplified visual toggle for the custom radio buttons
+                const allRadios = document.querySelectorAll('input[name="payout_type"]');
+                const radioCircles = document.querySelectorAll('.w-6.h-6 div');
+                
+                // Note: In a real app, this would be reactive. Here we just mimic the change.
+                // Reset all
+                radioCircles.forEach(circle => {
+                    circle.classList.remove('bg-secondary');
+                    circle.classList.add('bg-transparent');
+                    circle.parentElement.classList.remove('border-primary', 'border-secondary');
+                    circle.parentElement.classList.add('border-outline');
+                });
+            });
+        });
+
+        // Toggle selected styling for our custom radio labels
+        const radios = document.querySelectorAll('input[type="radio"]');
+        radios.forEach(radio => {
+            radio.parentElement.addEventListener('click', function() {
+                radios.forEach(r => {
+                    const circle = r.parentElement.querySelector('.w-6.h-6 div');
+                    const wrapper = r.parentElement.querySelector('.w-6.h-6');
+                    circle.className = 'w-full h-full rounded-full bg-transparent transition-all';
+                    wrapper.className = 'w-6 h-6 rounded-full border-2 border-outline flex items-center justify-center p-1 transition-all';
+                });
+                
+                const activeCircle = this.querySelector('.w-6.h-6 div');
+                const activeWrapper = this.querySelector('.w-6.h-6');
+                activeCircle.className = 'w-full h-full rounded-full bg-secondary transition-all';
+                activeWrapper.className = 'w-6 h-6 rounded-full border-2 border-secondary flex items-center justify-center p-1 transition-all';
+            });
+        });
+    </script>
+</body></html>

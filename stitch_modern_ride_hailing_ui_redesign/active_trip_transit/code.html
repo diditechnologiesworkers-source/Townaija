@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>GoDriver - Active Transit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom map aesthetics to simulate the Midnight Pulse brand */
+        .map-container {
+            background: radial-gradient(circle at center, #0f172a 0%, #051424 100%);
+        }
+        .route-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 3s ease-out forwards;
+        }
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+        .pulse-marker {
+            box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(250, 204, 21, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#565e74",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-bright": "#2c3a4c",
+                    "background": "#051424",
+                    "surface-container-lowest": "#010f1f",
+                    "on-tertiary-container": "#738298",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "primary-container": "#0f172a",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "tertiary-fixed": "#d5e3fd",
+                    "surface-dim": "#051424",
+                    "tertiary": "#b9c7e0",
+                    "on-surface": "#d4e4fa",
+                    "on-primary": "#283044",
+                    "on-secondary-fixed": "#231b00",
+                    "surface-tint": "#bec6e0",
+                    "on-secondary": "#3c2f00",
+                    "on-primary-container": "#798098",
+                    "secondary-container": "#eec200",
+                    "on-error": "#690005",
+                    "surface-variant": "#273647",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "on-tertiary": "#233144",
+                    "error": "#ffb4ab",
+                    "surface-container": "#122131",
+                    "on-secondary-container": "#645000",
+                    "surface-container-highest": "#273647",
+                    "surface-container-low": "#0d1c2d",
+                    "primary-fixed": "#dae2fd",
+                    "primary": "#bec6e0",
+                    "on-surface-variant": "#c6c6cd",
+                    "inverse-on-surface": "#233143",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#1c2b3c",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary": "#facc15",
+                    "secondary-fixed": "#facc15",
+                    "on-secondary-fixed-variant": "#574500",
+                    "outline-variant": "#45464d",
+                    "on-background": "#d4e4fa",
+                    "tertiary-container": "#09182a",
+                    "surface": "#051424",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed-dim": "#eec200",
+                    "outline": "#909097",
+                    "inverse-surface": "#d4e4fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "xl": "32px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden selection:bg-secondary/30">
+<!-- Top Navigation Anchor (As per Shared Components JSON) -->
+<header class="flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-md border-b border-white/5">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="Driver Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a mature delivery driver with a confident, friendly expression. He is wearing a dark navy performance polo shirt with subtle company branding. The lighting is crisp and modern, with soft studio illumination against a clean, dark slate background. The image evokes reliability and high-tier professional service in a modern urban logistics context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaOJ2kvKKbcYg21HJwoyeX1xSda2WLnMbi_LrIlB8QyCztiJ4jDyHKgUV9z3GrBN9PsAYPQ3eppPj5fHD8aYvlhCE6g3jSD7gPK5eh3JCVt3czYaMTOgQUzFj5yKd6la3sNVeMydzEvo6m6ah3ak0wkDD5W0EHCHWvznVcQFFC9HwqBwAZLm7LxoNaGcVaUPptf-lQQZXDE_DWOiSPk5UTPG6E0243mQ6-3FbzBvfA1ftGlf9DggDj4Xi-SCLfTCI7vhrtOPFK7jU"/>
+</div>
+<h1 class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary tracking-tight">GoDriver</h1>
+</div>
+<div class="flex gap-md">
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-all active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="relative h-[calc(100vh-64px)] w-full overflow-hidden">
+<!-- Animated Active Trip Map -->
+<div class="absolute inset-0 z-0 map-container" data-location="Chicago" style="">
+<!-- Simulated Map Elements -->
+<svg class="absolute inset-0 w-full h-full opacity-40" fill="none" viewbox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+<!-- Roads -->
+<path d="M0 150H400M200 0V800M0 450H400M100 0V800M300 0V800" stroke="#1E293B" stroke-width="4"></path>
+<!-- Active Route -->
+<path class="route-line" d="M200 650 V 450 H 100 V 200" stroke="#FACC15" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+</svg>
+<!-- Vehicle Marker -->
+<div class="absolute left-1/2 bottom-[150px] -translate-x-1/2 z-10">
+<div class="relative">
+<div class="pulse-marker w-12 h-12 bg-primary-container border-2 border-secondary rounded-full flex items-center justify-center shadow-xl shadow-black/40">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+</div>
+</div>
+<!-- Destination Marker -->
+<div class="absolute left-[100px] top-[180px] -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="flex flex-col items-center">
+<div class="bg-error text-on-error px-3 py-1 rounded-full text-label-md font-label-md mb-2 shadow-lg">
+                        Drop-off
+                    </div>
+<div class="w-4 h-4 bg-error rounded-full border-4 border-white shadow-xl"></div>
+</div>
+</div>
+</div>
+<!-- Heading Banner (Floating Layer) -->
+<div class="absolute top-gutter left-gutter right-gutter z-20">
+<div class="bg-primary-container/85 backdrop-blur-xl border border-white/5 rounded-xl p-md shadow-2xl flex items-center gap-md">
+<div class="bg-secondary/10 p-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary text-[32px]">navigation</span>
+</div>
+<div>
+<h2 class="text-on-surface font-headline-lg-mobile text-headline-lg-mobile">Heading to Destination</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">2.4 miles via N. State St.</p>
+</div>
+</div>
+</div>
+<!-- Trip Controls / Bottom Sheet (Floating Layer) -->
+<div class="absolute bottom-0 left-0 right-0 z-30 px-container-margin pb-container-margin">
+<div class="bg-surface/90 backdrop-blur-2xl rounded-t-3xl rounded-b-xl border border-white/10 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
+<!-- Bottom Sheet Handle -->
+<div class="w-full flex justify-center py-sm">
+<div class="w-10 h-1 bg-surface-variant rounded-full"></div>
+</div>
+<div class="px-lg pb-lg pt-sm space-y-lg">
+<!-- Progress Info -->
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="text-on-surface-variant font-label-lg text-label-lg uppercase tracking-widest">ETA</span>
+<div class="flex items-baseline gap-xs">
+<span class="text-secondary font-headline-xl text-headline-xl leading-none">12</span>
+<span class="text-secondary font-title-lg text-title-lg uppercase">mins</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-on-surface-variant font-label-lg text-label-lg uppercase tracking-widest">Remaining</span>
+<p class="text-on-surface font-title-lg text-title-lg">2.4 mi</p>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="relative w-full h-3 bg-surface-variant rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full w-[65%] bg-secondary rounded-full shadow-[0_0_15px_rgba(250,204,21,0.5)]"></div>
+</div>
+<!-- Details Row -->
+<div class="grid grid-cols-2 gap-md py-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">schedule</span>
+<div>
+<p class="text-on-surface font-label-lg text-label-lg">Arrival</p>
+<p class="text-on-surface-variant text-label-md">02:45 PM</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">payments</span>
+<div>
+<p class="text-on-surface font-label-lg text-label-lg">Earnings</p>
+<p class="text-on-surface-variant text-label-md">+$18.50</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-lg bg-secondary text-on-secondary font-headline-lg-mobile text-headline-lg-mobile rounded-xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-200 flex items-center justify-center gap-md" id="completeTripBtn">
+                        Complete Trip
+                        <span class="material-symbols-outlined text-[32px]">check_circle</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Modal (Hidden by Default) -->
+<div class="fixed inset-0 z-[100] bg-background/95 backdrop-blur-xl flex items-center justify-center p-xl opacity-0 pointer-events-none transition-opacity duration-500" id="successModal">
+<div class="text-center space-y-xl max-w-sm">
+<div class="relative inline-block">
+<div class="w-32 h-32 bg-secondary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[80px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="absolute inset-0 w-32 h-32 border-4 border-secondary rounded-full animate-ping opacity-25"></div>
+</div>
+<div class="space-y-sm">
+<h3 class="text-on-surface font-headline-xl text-headline-xl">Trip Complete</h3>
+<p class="text-on-surface-variant font-body-lg text-body-lg">You've earned $18.50 for this delivery. Great job!</p>
+</div>
+<button class="w-full py-md border-2 border-secondary text-secondary font-title-lg text-title-lg rounded-xl hover:bg-secondary/5 transition-colors" onclick="location.reload()">
+                Back to Dashboard
+            </button>
+</div>
+</div>
+<script>
+        // Micro-interaction for the Complete Trip button
+        const completeBtn = document.getElementById('completeTripBtn');
+        const successModal = document.getElementById('successModal');
+
+        completeBtn.addEventListener('click', () => {
+            successModal.classList.remove('opacity-0', 'pointer-events-none');
+            successModal.classList.add('opacity-100');
+        });
+
+        // Simulating subtle car movement
+        const marker = document.querySelector('.pulse-marker').parentElement;
+        let pos = 0;
+        function animateVehicle() {
+            pos += 0.05;
+            const xOffset = Math.sin(pos) * 5;
+            const yOffset = Math.cos(pos) * 2;
+            marker.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            requestAnimationFrame(animateVehicle);
+        }
+        animateVehicle();
+    </script>
+</body></html>

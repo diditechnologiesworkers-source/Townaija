@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#565e74",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-bright": "#2c3a4c",
+                    "background": "#051424",
+                    "surface-container-lowest": "#010f1f",
+                    "on-tertiary-container": "#738298",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "primary-container": "#0f172a",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "tertiary-fixed": "#d5e3fd",
+                    "surface-dim": "#051424",
+                    "tertiary": "#b9c7e0",
+                    "on-surface": "#d4e4fa",
+                    "on-primary": "#283044",
+                    "on-secondary-fixed": "#231b00",
+                    "surface-tint": "#bec6e0",
+                    "on-secondary": "#3c2f00",
+                    "on-primary-container": "#798098",
+                    "secondary-container": "#eec200",
+                    "on-error": "#690005",
+                    "surface-variant": "#273647",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "on-tertiary": "#233144",
+                    "error": "#ffb4ab",
+                    "surface-container": "#122131",
+                    "on-secondary-container": "#645000",
+                    "surface-container-highest": "#273647",
+                    "surface-container-low": "#0d1c2d",
+                    "primary-fixed": "#dae2fd",
+                    "primary": "#bec6e0",
+                    "on-surface-variant": "#c6c6cd",
+                    "inverse-on-surface": "#233143",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#1c2b3c",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary": "#ffe083",
+                    "secondary-fixed": "#ffe083",
+                    "on-secondary-fixed-variant": "#574500",
+                    "outline-variant": "#45464d",
+                    "on-background": "#d4e4fa",
+                    "tertiary-container": "#09182a",
+                    "surface": "#051424",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed-dim": "#eec200",
+                    "outline": "#909097",
+                    "inverse-surface": "#d4e4fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "xl": "32px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #051424; overflow: hidden; }
+        .map-canvas { 
+            position: absolute; 
+            inset: 0; 
+            z-index: 0; 
+            background-color: #051424;
+        }
+        .pulse-marker {
+            box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(250, 204, 21, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .nav-route {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 5s linear forwards;
+        }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased text-on-surface">
+<!-- Map Layer -->
+<div class="map-canvas" data-location="Chicago" style="">
+<img class="w-full h-full object-cover opacity-30 grayscale contrast-125 mix-blend-luminosity" data-alt="A dark, high-contrast vector-style map of a major metropolitan city at night. The streets are represented by deep slate-800 lines against a near-black #020617 background. Strategic glows and neon-yellow accents highlight a specific navigation route. The aesthetic is ultra-modern, professional, and optimized for low-light visibility in a driver's cockpit environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZxfQtAKmHGDzLa7Ehf6Al9lwC9Y5-wW_UvknCqsK3-1uVrOKH6q30K6Eu4A-OfyrlDIIRH-dygJr7shuvnHbS5eow058YBnp3TLt1tlMeer1NF72Q7BzljMsRfRrR9CaIjPlzxtrcQJGQPxbE2mcQwUQnR9vkA-SSc-Uoufasit2kL3OmugIymOhACjvtiMHE9y1Wy7h3ZZ7Gc8yjTKkgmYP_Eks5_nfnsqgsDDEsTKoff5fzVtn8I9A9-hiC2dlUpJykx0IUkz4"/>
+<!-- SVG Overlay for Route -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 400 800">
+<path class="nav-route opacity-90" d="M100 700 L100 500 L300 500 L300 200" fill="none" stroke="#FACC15" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<!-- Vehicle Marker -->
+<g transform="translate(100, 680)">
+<circle class="pulse-marker" cx="0" cy="0" fill="#0F172A" r="12" stroke="#FACC15" stroke-width="2"></circle>
+<path d="M-4 4 L0 -6 L4 4 Z" fill="#FACC15"></path>
+</g>
+<!-- Destination Marker -->
+<g transform="translate(300, 200)">
+<circle cx="0" cy="0" fill="rgba(250, 204, 21, 0.2)" r="16"></circle>
+<circle cx="0" cy="0" fill="#FACC15" r="6"></circle>
+</g>
+</svg>
+</div>
+<!-- Top App Bar (Instruction) -->
+<div class="fixed top-0 left-0 right-0 z-50 p-gutter">
+<div class="w-full glass-panel bg-primary-container/85 rounded-xl border border-white/5 shadow-xl flex items-center p-md">
+<div class="bg-secondary-container rounded-lg p-sm mr-md flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-[32px]">turn_left</span>
+</div>
+<div class="flex-1">
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Turn Left in 200m</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant">Onto Wacker Drive</p>
+</div>
+<div class="flex flex-col items-end">
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">3 min</p>
+<p class="font-label-md text-label-md text-on-surface-variant">0.8 km</p>
+</div>
+</div>
+</div>
+<!-- Quick Actions (Floating) -->
+<div class="fixed right-container-margin bottom-[320px] flex flex-col gap-md z-40">
+<button class="w-14 h-14 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">chat</span>
+</button>
+</div>
+<!-- Bottom Sheet -->
+<div class="fixed bottom-0 left-0 right-0 z-50 glass-panel bg-surface-container-lowest/95 border-t border-white/5 rounded-t-[32px] px-lg pt-sm pb-safe shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+<!-- Handle -->
+<div class="w-10 h-1 bg-surface-variant rounded-full mx-auto mb-lg"></div>
+<div class="flex items-center mb-xl">
+<div class="relative">
+<img class="w-16 h-16 rounded-full border-2 border-secondary object-cover" data-alt="A professional headshot of Jane Nelson, a middle-aged customer, featuring a warm and friendly expression. She is in a bright, modern setting with soft, natural lighting. The image style is crisp and clean, aligning with the premium Midnight Pulse design system's aesthetic of reliability and high-end service quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5cYXJZEr-AA4aNhD0zec0QReBqC2W405bpVnyIoo6mnAgw0W-L83UMh2OMwp7jCP6J9YGtzo6K5DvRPC6Nld8LweqMBjrHycXr5OH-_3pKK0K9A9oZpOhx1tWV5dMEVplFES9N44HufGl98mzsl-HhEIC0UfrU68cqOCByBfiA3uWJnaLHZdIsUggRrW0T5BVDTzF1RZnxlD-M159w4wynODbpuz7w98PiX_mQgzzXvX0T6Kym_9vTmyucP027wLIATGrNdcaC5I"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container w-6 h-6 rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="ml-md">
+<h2 class="font-title-lg text-title-lg text-on-surface">Jane Nelson</h2>
+<div class="flex items-center gap-xs">
+<span class="px-xs py-[2px] bg-secondary-container/10 border border-secondary/20 rounded text-[10px] text-secondary font-bold uppercase tracking-wider">Premium</span>
+<span class="text-label-md font-label-md text-on-surface-variant">• 4.9 Rating</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-md mb-xl flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Vehicle to tow</p>
+<p class="font-label-lg text-label-lg text-on-surface">Toyota Camry • Black</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface-variant">Plate</p>
+<p class="font-label-lg text-label-lg text-on-surface">7HXZ942</p>
+</div>
+</div>
+<button class="w-full py-lg bg-secondary text-on-secondary font-headline-lg-mobile text-body-lg font-bold rounded-xl shadow-[0_8px_20px_rgba(250,204,21,0.25)] active:scale-[0.98] transition-all flex items-center justify-center gap-md">
+            I've Arrived
+        </button>
+</div>
+<!-- Universal Bottom NavBar -->
+<nav class="fixed bottom-0 w-full z-[60] flex justify-around items-center px-4 pt-base pb-safe bg-surface/90 backdrop-blur-xl border-t border-white/5 md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="text-label-md font-label-md">Jobs</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md">Earnings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for Arrived Button
+        const arrivedBtn = document.querySelector('button.bg-secondary');
+        arrivedBtn.addEventListener('click', () => {
+            arrivedBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Updating...';
+            setTimeout(() => {
+                arrivedBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Arrival Confirmed';
+                arrivedBtn.classList.replace('bg-secondary', 'bg-tertiary');
+            }, 1500);
+        });
+
+        // Simple parallax effect for map on movement
+        window.addEventListener('mousemove', (e) => {
+            const map = document.querySelector('.map-canvas img');
+            const x = (window.innerWidth / 2 - e.pageX) / 100;
+            const y = (window.innerHeight / 2 - e.pageY) / 100;
+            map.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body></html>

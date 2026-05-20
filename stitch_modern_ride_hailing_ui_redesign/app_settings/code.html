@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed": "#ffe083",
+                    "tertiary-container": "#09182a",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#eec200",
+                    "surface-container-low": "#0d1c2d",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-surface-variant": "#c6c6cd",
+                    "on-surface": "#d4e4fa",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-container": "#122131",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#45464d",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface": "#051424",
+                    "on-secondary": "#3c2f00",
+                    "background": "#051424",
+                    "tertiary": "#b9c7e0",
+                    "surface-container-high": "#1c2b3c",
+                    "surface-bright": "#2c3a4c",
+                    "outline": "#909097",
+                    "surface-tint": "#bec6e0",
+                    "inverse-surface": "#d4e4fa",
+                    "surface-container-lowest": "#010f1f",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#645000",
+                    "on-tertiary-container": "#738298",
+                    "on-tertiary": "#233144",
+                    "secondary": "#ffe083",
+                    "on-secondary-fixed": "#231b00",
+                    "inverse-on-surface": "#233143",
+                    "surface-dim": "#051424",
+                    "primary-container": "#0f172a",
+                    "inverse-primary": "#565e74"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "sm": "12px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .midnight-pulse {
+            animation: pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.05); }
+        }
+        .toggle-checkbox:checked + .toggle-slot {
+            background-color: #eec200;
+        }
+        .toggle-checkbox:checked + .toggle-slot .toggle-dot {
+            transform: translateX(20px);
+            background-color: #051424;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="Driver Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a modern logistics driver wearing a sleek navy blue tactical uniform. The background is a soft-focus urban night scene with cinematic streetlights creating a deep blue and amber bokeh effect. The lighting is crisp and high-contrast, emphasizing the driver's reliable and focused expression. The overall style is premium and authoritative, matching a dark-mode logistics app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo54WOAPCOsbG-xoUaekjQ_3IsMhicXp7TMrkz_yZgQ_KNL0SZmpeaKtf3xcjuX5PtNVB0mIdJ3Xenv0XeZUFPjfJuHedMzBPwArcW33jhBYQjRnLkiOUKwXd0F96vOr-aWOrH6MbN1XrfAK8XQ5coYGOTVEVdXJiHesQVLmNrZ3uEbnSzlLYQYDmc96HTPazwj0jOg6JRn2byapHLBXa2rwzrGGsJXrKxXZNaKGTb4NmchHjFdJ3-J3wenEFmlSXAr6UO4NO3qeg"/>
+</div>
+<h1 class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">GoDriver</h1>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="px-container-margin py-lg max-w-2xl mx-auto space-y-xl relative">
+<!-- Background Atmospheric Element -->
+<div class="fixed top-1/4 -right-20 w-64 h-64 bg-secondary/10 rounded-full blur-[100px] pointer-events-none midnight-pulse"></div>
+<div class="fixed bottom-1/4 -left-20 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none midnight-pulse"></div>
+<!-- Section: General Preferences -->
+<section class="space-y-md">
+<h2 class="font-label-lg text-label-lg text-secondary uppercase tracking-widest px-xs">Notifications &amp; Sound</h2>
+<div class="glass-card rounded-xl overflow-hidden">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between p-md border-b border-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">New Job Notifications</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Instant alerts for new requests</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-slot w-11 h-6 bg-surface-container-highest rounded-full transition-colors">
+<div class="toggle-dot absolute left-0.5 top-0.5 w-5 h-5 bg-on-surface-variant rounded-full transition-transform shadow-sm"></div>
+</div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between p-md border-b border-white/5">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">volume_up</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Sound Alerts</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Enable loud audio cues</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-slot w-11 h-6 bg-surface-container-highest rounded-full transition-colors">
+<div class="toggle-dot absolute left-0.5 top-0.5 w-5 h-5 bg-on-surface-variant rounded-full transition-transform shadow-sm"></div>
+</div>
+</label>
+</div>
+<!-- Toggle 3 -->
+<div class="flex items-center justify-between p-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Night Mode (Auto)</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Adjust based on sunset/sunrise</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-slot w-11 h-6 bg-surface-container-highest rounded-full transition-colors">
+<div class="toggle-dot absolute left-0.5 top-0.5 w-5 h-5 bg-on-surface-variant rounded-full transition-transform shadow-sm"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Navigation -->
+<section class="space-y-md">
+<h2 class="font-label-lg text-label-lg text-secondary uppercase tracking-widest px-xs">Navigation Provider</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<button class="glass-card p-lg rounded-xl flex flex-col items-center gap-sm border-2 border-secondary bg-secondary/5 transition-all active:scale-95">
+<div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">In-App</span>
+</button>
+<button class="glass-card p-lg rounded-xl flex flex-col items-center gap-sm hover:bg-surface-variant/30 transition-all active:scale-95">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">map</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Google Maps</span>
+</button>
+<button class="glass-card p-lg rounded-xl flex flex-col items-center gap-sm hover:bg-surface-variant/30 transition-all active:scale-95">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">navigation</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Waze</span>
+</button>
+</div>
+</section>
+<!-- Section: Security -->
+<section class="space-y-md">
+<h2 class="font-label-lg text-label-lg text-secondary uppercase tracking-widest px-xs">Security</h2>
+<div class="glass-card rounded-xl overflow-hidden divide-y divide-white/5">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/30 transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">lock_reset</span>
+</div>
+<div class="text-left">
+<p class="font-body-md text-body-md text-on-surface">Change Passcode</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Update your security PIN</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<div class="flex items-center justify-between p-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">fingerprint</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Biometric Login</p>
+<p class="font-label-md text-label-md text-on-surface-variant">FaceID or TouchID</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-slot w-11 h-6 bg-surface-container-highest rounded-full transition-colors">
+<div class="toggle-dot absolute left-0.5 top-0.5 w-5 h-5 bg-on-surface-variant rounded-full transition-transform shadow-sm"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- App Info -->
+<footer class="pt-xl text-center space-y-base opacity-40">
+<p class="font-label-md text-label-md text-on-surface-variant">GoDriver for Partners</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Version 4.12.0 (Build 882)</p>
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 GoLogistics Inc.</p>
+</footer>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe bg-surface/90 dark:bg-surface/90 backdrop-blur-xl border-t border-white/5 shadow-xl rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-1">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Jobs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-1">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1 active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for navigation selector
+        const navButtons = document.querySelectorAll('button.glass-card');
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                navButtons.forEach(b => {
+                    b.classList.remove('border-secondary', 'bg-secondary/5');
+                    b.querySelector('span:last-child').classList.add('text-on-surface-variant');
+                    b.querySelector('span:last-child').classList.remove('text-on-surface');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                btn.classList.add('border-secondary', 'bg-secondary/5');
+                btn.querySelector('span:last-child').classList.remove('text-on-surface-variant');
+                btn.querySelector('span:last-child').classList.add('text-on-surface');
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+
+        // Toggle interaction
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const parent = e.target.closest('label');
+                // Vibration feedback if available
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(10);
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tow Naija | Driver Directory &amp; KYC Audit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e0e3e5; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d0c6ae; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#4d4635",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#001a42",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed": "#0e1c2d",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#adc6ff",
+                      "primary-container": "#fcd34d",
+                      "surface-container-highest": "#e0e3e5",
+                      "tertiary-container": "#c7d7ff",
+                      "on-secondary-container": "#556477",
+                      "on-secondary-fixed-variant": "#3a485a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#ffe086",
+                      "on-primary-fixed": "#231b00",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#d0c6ae",
+                      "secondary-fixed-dim": "#b9c8de",
+                      "inverse-surface": "#2d3133",
+                      "surface-bright": "#f7f9fb",
+                      "tertiary-fixed": "#d8e2ff",
+                      "on-background": "#191c1e",
+                      "secondary": "#515f72",
+                      "background": "#f7f9fb",
+                      "secondary-container": "#d2e1f7",
+                      "error": "#ba1a1a",
+                      "tertiary": "#005ac2",
+                      "surface-tint": "#735c00",
+                      "inverse-primary": "#eac33e",
+                      "on-surface": "#191c1e",
+                      "on-primary-container": "#715b00",
+                      "surface-container": "#eceef0",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface": "#f7f9fb",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-fixed-variant": "#004395",
+                      "surface-container-high": "#e6e8ea",
+                      "on-tertiary-container": "#0059c0",
+                      "surface-dim": "#d8dadc",
+                      "primary": "#735c00",
+                      "primary-fixed-dim": "#eac33e",
+                      "on-primary-fixed-variant": "#574500",
+                      "secondary-fixed": "#d5e4fa",
+                      "outline": "#7f7662"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sidebar-width": "260px",
+                      "container-padding": "24px",
+                      "gutter-md": "16px",
+                      "table-cell-padding": "12px 16px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "title-sm": ["Inter"],
+                      "data-tabular": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "data-tabular": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[sidebar-width] z-40 bg-on-secondary-fixed flex flex-col border-r border-outline-variant/10">
+<div class="px-6 py-8">
+<h1 class="text-title-sm font-title-sm font-bold text-white uppercase tracking-wider">Tow Naija</h1>
+<p class="text-label-lg font-label-lg text-primary-container/60">Admin Console</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-lg font-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-label-lg font-label-lg">Transactions</span>
+</a>
+<!-- Active Navigation -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-white border-l-4 border-primary-container" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-lg font-label-lg">Drivers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-lg font-label-lg">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white transition-colors hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-lg font-label-lg">Account &amp; Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/10">
+<div class="flex items-center gap-3 px-4 py-3 text-white">
+<span class="material-symbols-outlined">account_circle</span>
+<div class="overflow-hidden">
+<p class="text-label-lg font-label-lg truncate">Guy Hawkins</p>
+<p class="text-[10px] text-primary-container">Lead Dispatcher</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[sidebar-width] min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 right-0 z-30 w-full bg-background border-b border-surface-container-highest flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary-container/30 transition-all outline-none" placeholder="Search drivers, license plates, or documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-background"></span>
+</button>
+<div class="h-8 w-[1px] bg-surface-container-highest mx-2"></div>
+<div class="flex items-center gap-2">
+<img class="h-8 w-8 rounded-full border border-outline-variant/30 object-cover" data-alt="Close-up portrait of Guy Hawkins, a professional logistics administrator in a clean office setting, looking focused and competent. The lighting is bright and industrial-modern, reflecting a high-efficiency corporate environment. The overall aesthetic is professional with a color palette dominated by clean whites and professional navy accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsxWdnmJRD0K6K3DCzODQQSad0pt-VNwHln8FrxGd-Dwz5zQ0j3b4_CJYkPe0tBzyx4h1xF910MZ0LFIl5A7Ib-rZdhnvR8Yr-AEqMGIlN6iuGwnfGxZkYA04yIA3GC8xX0dOZ8REWo00NE2eynrFxv0heREF0OtWb7l8XcoFNpB4-VUD7xBEdeBTjFhhhgNKCvwghxiP0JJrwJvrQiPx8Ng_0G3xw463Kkzbmcm_jcxxSmrpwDkxsshkIcPlzDbhKBcgc0Zqlj3g"/>
+<span class="text-label-lg font-label-lg text-on-surface">Admin Console</span>
+</div>
+</div>
+</header>
+<!-- Page Layout -->
+<div class="p-container-padding flex gap-6 h-[calc(100vh-64px)] overflow-hidden">
+<!-- Left: Driver List (Table) -->
+<section class="flex-1 bg-white border border-outline-variant/30 rounded-lg flex flex-col overflow-hidden">
+<div class="p-4 border-b border-surface-container-highest flex justify-between items-center">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Driver Directory</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant/70">Manage 124 active drivers</p>
+</div>
+<div class="flex items-center gap-2">
+<select class="text-label-md font-label-md bg-surface-container-low border-none rounded-lg px-3 py-2 outline-none focus:ring-1 focus:ring-primary">
+<option>All Statuses</option>
+<option>Approved</option>
+<option>Pending KYC</option>
+<option>Suspended</option>
+</select>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary-fixed font-label-lg rounded-lg hover:brightness-95 transition-all">
+<span class="material-symbols-outlined !text-[18px]">add</span>
+                            Add Driver
+                        </button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-low z-10">
+<tr>
+<th class="table-cell-padding text-label-md uppercase font-bold text-on-surface-variant/80">Driver Name</th>
+<th class="table-cell-padding text-label-md uppercase font-bold text-on-surface-variant/80">Contact</th>
+<th class="table-cell-padding text-label-md uppercase font-bold text-on-surface-variant/80">Wallet Balance</th>
+<th class="table-cell-padding text-label-md uppercase font-bold text-on-surface-variant/80 text-center">Status</th>
+<th class="table-cell-padding text-label-md uppercase font-bold text-on-surface-variant/80 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest">
+<!-- Selected Row -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer bg-primary/5">
+<td class="table-cell-padding">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-label-lg">AO</div>
+<div>
+<p class="text-body-md font-semibold text-on-surface">Abiola Olumide</p>
+<p class="text-[11px] text-on-surface-variant">Lagos Central • Plate: EKY-452-XB</p>
+</div>
+</div>
+</td>
+<td class="table-cell-padding text-body-md text-on-surface-variant">+234 812 455 9012</td>
+<td class="table-cell-padding font-data-tabular text-on-surface">₦45,200.00</td>
+<td class="table-cell-padding text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 uppercase tracking-tighter">Pending KYC</span>
+</td>
+<td class="table-cell-padding text-right">
+<button class="p-1 hover:bg-surface-container-highest rounded-md">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Other Rows -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="table-cell-padding">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-on-secondary-fixed-variant font-bold text-label-lg">CE</div>
+<div>
+<p class="text-body-md font-semibold text-on-surface">Chuka Eze</p>
+<p class="text-[11px] text-on-surface-variant">Victoria Island • Plate: SMK-112-AA</p>
+</div>
+</div>
+</td>
+<td class="table-cell-padding text-body-md text-on-surface-variant">+234 901 223 4455</td>
+<td class="table-cell-padding font-data-tabular text-on-surface">₦128,450.00</td>
+<td class="table-cell-padding text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-tighter">Approved</span>
+</td>
+<td class="table-cell-padding text-right">
+<button class="p-1 hover:bg-surface-container-highest rounded-md">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="table-cell-padding">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed font-bold text-label-lg">TA</div>
+<div>
+<p class="text-body-md font-semibold text-on-surface">Tunde Adeyemi</p>
+<p class="text-[11px] text-on-surface-variant">Ikeja North • Plate: KJA-991-LK</p>
+</div>
+</div>
+</td>
+<td class="table-cell-padding text-body-md text-on-surface-variant">+234 805 332 1100</td>
+<td class="table-cell-padding font-data-tabular text-on-surface">₦0.00</td>
+<td class="table-cell-padding text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 uppercase tracking-tighter">Pending KYC</span>
+</td>
+<td class="table-cell-padding text-right">
+<button class="p-1 hover:bg-surface-container-highest rounded-md">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="table-cell-padding">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a middle-aged male driver against a neutral studio background. The lighting is soft and even, highlighting clear features for identification purposes. The aesthetic is clean and corporate, fitting for a driver verification system. The image uses a natural color palette with soft gray and blue tones in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfufoeoMBOzVSgKAHaWbCdGfNxKQsncF2DTakMLoumkOt8DFx3DLfPrWj__8wtYLscFplLjMfsjlfPQwx29i9WRzWrGn0-djt5eVTE4HNsTcfxDjDGeacFEVJJ8j3E_vCVPlTj6ddQsKpEURVDI3I-rGidTaxASUUZNpMR2qQHuCIRZW1iYjpJMTUY1AlD5uAoGT0fMEwzB2Db8ziH8VSCBx57dNQ3IlWzu2t-cJY_8J9spZ01bWYwlYsSUVSaMQ_Pi8m4dmt8UXM"/>
+<div>
+<p class="text-body-md font-semibold text-on-surface">Musa Ibrahim</p>
+<p class="text-[11px] text-on-surface-variant">Surulere • Plate: LSR-772-HY</p>
+</div>
+</div>
+</td>
+<td class="table-cell-padding text-body-md text-on-surface-variant">+234 703 112 0044</td>
+<td class="table-cell-padding font-data-tabular text-on-surface">₦54,100.00</td>
+<td class="table-cell-padding text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-tighter">Approved</span>
+</td>
+<td class="table-cell-padding text-right">
+<button class="p-1 hover:bg-surface-container-highest rounded-md">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Right: KYC Audit Panel (Split-view) -->
+<section class="w-[420px] bg-white border border-outline-variant/30 rounded-lg flex flex-col overflow-hidden">
+<div class="p-4 border-b border-surface-container-highest bg-surface-container-low/50">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-bold text-primary uppercase tracking-widest">KYC AUDIT PANEL</span>
+<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded">PRIORITY</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/30 overflow-hidden">
+<span class="text-headline-md font-bold text-on-surface-variant">AO</span>
+</div>
+<div>
+<h3 class="text-title-sm font-title-sm text-on-surface">Abiola Olumide</h3>
+<p class="text-body-sm text-on-surface-variant">Driver ID: DN-992-LX</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined !text-sm text-amber-600">verified_user</span>
+<span class="text-[11px] font-medium text-amber-700">Awaiting Verification</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-auto p-4 space-y-6">
+<!-- Meta Data Section -->
+<div>
+<h4 class="text-label-lg font-bold text-on-surface-variant uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined !text-lg">info</span>
+                            Profile Details
+                        </h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded border border-outline-variant/20">
+<p class="text-[10px] text-on-surface-variant/70 uppercase font-bold">Registration Date</p>
+<p class="text-body-md font-semibold">Oct 24, 2023</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-outline-variant/20">
+<p class="text-[10px] text-on-surface-variant/70 uppercase font-bold">Vehicle Type</p>
+<p class="text-body-md font-semibold">Flatbed Truck</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-outline-variant/20">
+<p class="text-[10px] text-on-surface-variant/70 uppercase font-bold">NIN Status</p>
+<p class="text-body-md font-semibold text-emerald-600 flex items-center gap-1">Verified <span class="material-symbols-outlined !text-xs">check_circle</span></p>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-outline-variant/20">
+<p class="text-[10px] text-on-surface-variant/70 uppercase font-bold">Risk Score</p>
+<p class="text-body-md font-semibold text-on-surface">Low (1.2)</p>
+</div>
+</div>
+</div>
+<!-- Documents Section -->
+<div>
+<h4 class="text-label-lg font-bold text-on-surface-variant uppercase mb-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined !text-lg">description</span>
+                                Document Verification
+                            </div>
+<span class="text-[10px] text-on-surface-variant/50">2 ITEMS</span>
+</h4>
+<div class="space-y-4">
+<!-- Document Card 1 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant/40 rounded-lg overflow-hidden transition-all hover:border-primary/50 hover:shadow-lg">
+<div class="relative h-48 w-full bg-on-surface/5">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" data-alt="A high-resolution photograph of a standard Nigerian Driver's License placed flat on a neutral background. The document displays a placeholder identification photo and structured text fields. The image has a slight top-down perspective with soft, diffused office lighting, allowing for all details to be clearly legible. The aesthetic is documentary and highly technical, emphasizing clarity and verification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg5fAbjNpL5WASIG-C1aS0cmkr9s3xm8bJVx2L0Q7AZ9RDGmPC0_7WQ1gM9g2Zj29VT84mbh6ZrSQMTmNattB1nUMbvkrERMj1LVKB5InkJDooTMycYhp6GqKlWMqLSrI-LTk_kU8WBaj05sr2UX9DSoRTCrW-WN3ia6FLweF--C987-bNNcys98HfzNP4I22WJc4rWDwdeFEU6garTr_9beEXKVNFxzdhWYQvuip4Qbx_tREM9sSU3md7K82eJEfsDR54S0Yvk6Y"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="flex items-center gap-2 px-4 py-2 bg-white rounded-full text-label-lg font-bold text-on-surface shadow-xl">
+<span class="material-symbols-outlined !text-lg">zoom_in</span>
+                                            Inspect Document
+                                        </button>
+</div>
+<div class="absolute top-2 right-2">
+<span class="bg-primary-container text-[10px] font-bold px-2 py-1 rounded shadow-sm">LICENSE</span>
+</div>
+</div>
+<div class="p-3 flex items-center justify-between">
+<div>
+<p class="text-label-lg font-bold">Driver License (Front)</p>
+<p class="text-[11px] text-on-surface-variant">Exp: 12/2026 • Validated via API</p>
+</div>
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+</div>
+</div>
+<!-- Document Card 2 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant/40 rounded-lg overflow-hidden transition-all hover:border-primary/50 hover:shadow-lg">
+<div class="relative h-48 w-full bg-on-surface/5">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" data-alt="A clear, professional photograph of a vehicle insurance certificate. The document is spread on a clean surface with minimal surrounding distractions. The lighting is bright and industrial, suitable for a professional audit interface. The text and official seals on the document are sharp and well-defined, following a modern corporate data verification style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmv3hmb6amZ6qUyPlj7sIUYrltTUueNTBibWrDltGY-j5S9fcTquqfqmvmZnyZkEsgUS-vJbw6nRS70TZPx0OHhmtkumVJIYQWfyJzfJxxN8xtlpicvE86JBOmaaxBxntb9z1cZhZ_aWyOIZYrQhx1VNHZ-GQ_H65wkaqJ0J4raY1CIhTQrKyIYY6gbSUbcJXyHGlpip9sQGVIbRz36LUdKpMKrckJnAjTIFnVIlswZElzqx_p04UKwGc-cCrekqQDKCjGzZGHglA"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="flex items-center gap-2 px-4 py-2 bg-white rounded-full text-label-lg font-bold text-on-surface shadow-xl">
+<span class="material-symbols-outlined !text-lg">zoom_in</span>
+                                            Inspect Document
+                                        </button>
+</div>
+<div class="absolute top-2 right-2">
+<span class="bg-primary-container text-[10px] font-bold px-2 py-1 rounded shadow-sm">INSURANCE</span>
+</div>
+</div>
+<div class="p-3 flex items-center justify-between">
+<div>
+<p class="text-label-lg font-bold">Vehicle Insurance Policy</p>
+<p class="text-[11px] text-on-surface-variant">Third-Party Comprehensive</p>
+</div>
+<span class="material-symbols-outlined text-amber-500">pending</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Approval Actions -->
+<div class="p-4 bg-surface-container border-t border-outline-variant/30 grid grid-cols-2 gap-3">
+<button class="px-4 py-3 border border-error text-error font-label-lg rounded-lg hover:bg-error/5 transition-colors">
+                        Reject Application
+                    </button>
+<button class="px-4 py-3 bg-primary-container text-on-primary-fixed font-bold font-label-lg rounded-lg hover:brightness-95 transition-all shadow-sm">
+                        Approve Driver
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Micro-interactions Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulated row selection
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('click', () => {
+                    rows.forEach(r => r.classList.remove('bg-primary/5'));
+                    row.classList.add('bg-primary/5');
+                    
+                    // Interaction: Shake the audit panel slightly to show focus shift
+                    const panel = document.querySelector('section:last-child');
+                    panel.style.transform = 'translateX(5px)';
+                    setTimeout(() => panel.style.transform = 'translateX(0)', 100);
+                });
+            });
+
+            // Inspect document simulation
+            const inspectBtns = document.querySelectorAll('button:contains("Inspect")');
+            // Using a simpler selector since :contains is not standard CSS
+            document.querySelectorAll('button').forEach(btn => {
+                if(btn.innerText.includes('Inspect')) {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        alert('Zooming document for verification...');
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>

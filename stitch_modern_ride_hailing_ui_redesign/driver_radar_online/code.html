@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>GoDriver - Online Radar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 0.8; }
+            80%, 100% { opacity: 0; transform: scale(2); }
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.8); opacity: 1; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 1; }
+        }
+        .pulse-ring {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #ffe083;
+            animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        .pulse-dot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: #ffe083;
+            border: 4px solid #051424;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 224, 131, 0.6);
+            animation: pulse-dot 2.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) -0.4s infinite;
+        }
+        .map-mesh {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .glass-sheet {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#565e74",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-bright": "#2c3a4c",
+                        "background": "#051424",
+                        "surface-container-lowest": "#010f1f",
+                        "on-tertiary-container": "#738298",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "primary-container": "#0f172a",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-dim": "#051424",
+                        "tertiary": "#b9c7e0",
+                        "on-surface": "#d4e4fa",
+                        "on-primary": "#283044",
+                        "on-secondary-fixed": "#231b00",
+                        "surface-tint": "#bec6e0",
+                        "on-secondary": "#3c2f00",
+                        "on-primary-container": "#798098",
+                        "secondary-container": "#eec200",
+                        "on-error": "#690005",
+                        "surface-variant": "#273647",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "on-tertiary": "#233144",
+                        "error": "#ffb4ab",
+                        "surface-container": "#122131",
+                        "on-secondary-container": "#645000",
+                        "surface-container-highest": "#273647",
+                        "surface-container-low": "#0d1c2d",
+                        "primary-fixed": "#dae2fd",
+                        "primary": "#bec6e0",
+                        "on-surface-variant": "#c6c6cd",
+                        "inverse-on-surface": "#233143",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#1c2b3c",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary": "#ffe083",
+                        "secondary-fixed": "#ffe083",
+                        "on-secondary-fixed-variant": "#574500",
+                        "outline-variant": "#45464d",
+                        "on-background": "#d4e4fa",
+                        "tertiary-container": "#09182a",
+                        "surface": "#051424",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed-dim": "#eec200",
+                        "outline": "#909097",
+                        "inverse-surface": "#d4e4fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- Top AppBar (from JSON) -->
+<header class="flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border-2 border-secondary/20 overflow-hidden">
+<img alt="Driver Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a confident driver in his 30s with a neat beard, wearing a high-quality dark polo shirt. The background is softly blurred with urban street lights. The lighting is cinematic and high-contrast, featuring deep blues and vibrant yellow highlights to match a premium logistics app aesthetic. The mood is authoritative and efficient." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0JXjQG6eHH15UsUAM2fjFRCzj5BP52Q5Y0bYsu2aWC66tv1lz9aiN1aSbzCfFlcIxEuvalf6wSJraSi9rvgYylBeaBCrmqjbinShhMqAGizxFMwVYPeLVDZBaEw1ruQ7lsmx-kwexvqndEL-205SADOocsF1YooKA3yBFTgD5BD6-XoJR1he-jjbToZKNW4nffe5x4y670TM59OsLnzgSc8jG4nrt6XF15FHKDm94iHGo3VOrQVxrl6CiOESuoo2H8v-M3RH6gio"/>
+</div>
+<h1 class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">GoDriver</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 text-on-surface transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Canvas: Map View -->
+<main class="relative h-[calc(100vh-140px)] w-full overflow-hidden">
+<!-- Map Layer -->
+<div class="absolute inset-0 bg-surface-container-lowest map-mesh overflow-hidden" data-location="New York City" style="">
+<!-- Simulated Vector Map Background -->
+<div class="absolute inset-0 opacity-40">
+<!-- Large Road -->
+<div class="absolute top-1/2 left-0 w-full h-[60px] bg-surface-variant/30 -translate-y-1/2 rotate-12"></div>
+<!-- Intersecting Road -->
+<div class="absolute top-0 left-1/3 h-full w-[40px] bg-surface-variant/30 -rotate-6"></div>
+<!-- Tertiary Road -->
+<div class="absolute bottom-1/4 right-0 w-2/3 h-[30px] bg-surface-variant/20 rotate-45"></div>
+</div>
+<!-- Moving Activity Icons (Simulated drivers/demand) -->
+<div class="absolute top-1/4 left-1/4 text-secondary/40 animate-pulse transition-all duration-[4000ms]">
+<span class="material-symbols-outlined text-[32px]">local_shipping</span>
+</div>
+<div class="absolute bottom-1/3 right-1/4 text-primary/30 animate-pulse transition-all duration-[6000ms]">
+<span class="material-symbols-outlined text-[28px]">electric_car</span>
+</div>
+<div class="absolute top-1/3 right-1/3 text-secondary/20 animate-bounce transition-all duration-[5000ms]">
+<span class="material-symbols-outlined text-[24px]">location_on</span>
+</div>
+<!-- Driver Radar Pulse (Center) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<div class="pulse-ring"></div>
+<div class="pulse-ring" style="animation-delay: 1.25s;"></div>
+<div class="pulse-dot"></div>
+<!-- Active Vehicle Overlay -->
+<div class="absolute -bottom-12 whitespace-nowrap bg-surface-container-high/90 px-3 py-1 rounded-full border border-white/10 glass-sheet">
+<p class="text-label-md font-label-md text-secondary">Searching for nearby pickups...</p>
+</div>
+</div>
+</div>
+<!-- Top Status Banner -->
+<div class="absolute top-gutter left-gutter right-gutter z-20">
+<div class="bg-primary-container/85 glass-sheet px-md py-sm rounded-xl border border-white/5 flex items-center gap-md shadow-xl">
+<div class="w-2 h-2 rounded-full bg-secondary animate-ping"></div>
+<p class="text-label-lg font-label-lg text-on-surface">Searching for jobs...</p>
+<div class="ml-auto text-on-surface-variant font-label-md">NYC · Lower Manhattan</div>
+</div>
+</div>
+<!-- Floating UI: Stats Card -->
+<div class="absolute bottom-xl left-gutter right-gutter md:left-auto md:right-xl md:w-80 z-20 space-y-md">
+<div class="bg-surface-container-high/90 glass-sheet p-lg rounded-xl border border-white/5 shadow-2xl">
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-1">Today's Earnings</p>
+<p class="text-title-lg font-title-lg text-secondary">$142.50</p>
+</div>
+<div class="text-right">
+<p class="text-label-md font-label-md text-on-surface-variant mb-1">Active Time</p>
+<p class="text-title-lg font-title-lg text-on-surface">4h 12m</p>
+</div>
+</div>
+<div class="space-y-sm">
+<button class="w-full py-4 bg-secondary text-on-secondary font-bold rounded-xl shadow-lg shadow-secondary/10 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2" id="offline-btn">
+<span class="material-symbols-outlined font-variation-settings-fill">power_settings_new</span>
+                        Go Offline
+                    </button>
+<button class="w-full py-3 bg-surface-variant/50 text-on-surface font-label-lg rounded-xl border border-white/5 hover:bg-surface-variant transition-all active:scale-95">
+                        Earnings History
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (from JSON) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe bg-surface/90 dark:bg-surface/90 backdrop-blur-xl border-t border-white/5 shadow-xl rounded-t-xl h-[80px]">
+<!-- Dashboard (Active) -->
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1 active:scale-90 duration-150 ease-out cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</div>
+<!-- Jobs -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="text-label-md font-label-md">Jobs</span>
+</div>
+<!-- Earnings -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-label-md font-label-md">Earnings</span>
+</div>
+<!-- Profile -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions
+        const offlineBtn = document.getElementById('offline-btn');
+        offlineBtn.addEventListener('click', () => {
+            const confirmed = confirm('Are you sure you want to go offline?');
+            if (confirmed) {
+                document.body.style.transition = 'opacity 0.5s ease-out';
+                document.body.style.opacity = '0';
+                setTimeout(() => {
+                    alert('You are now offline.');
+                    location.reload();
+                }, 500);
+            }
+        });
+
+        // Atmospheric random movement for map activity icons
+        const activityIcons = document.querySelectorAll('.animate-pulse');
+        activityIcons.forEach(icon => {
+            setInterval(() => {
+                const x = Math.random() * 20 - 10;
+                const y = Math.random() * 20 - 10;
+                icon.style.transform = `translate(${x}px, ${y}px)`;
+            }, 3000);
+        });
+    </script>
+</body></html>

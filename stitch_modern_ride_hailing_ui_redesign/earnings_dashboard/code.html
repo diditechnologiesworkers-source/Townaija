@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "outline": "#909097",
+                        "tertiary": "#b9c7e0",
+                        "surface-container-high": "#1c2b3c",
+                        "on-secondary": "#3c2f00",
+                        "primary-fixed": "#dae2fd",
+                        "error-container": "#93000a",
+                        "surface": "#051424",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container": "#122131",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#574500",
+                        "outline-variant": "#45464d",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed-dim": "#eec200",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-surface": "#d4e4fa",
+                        "surface-container-low": "#0d1c2d",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "tertiary-container": "#09182a",
+                        "secondary-fixed": "#ffe083",
+                        "surface-dim": "#051424",
+                        "secondary": "#ffe083",
+                        "on-secondary-fixed": "#231b00",
+                        "inverse-on-surface": "#233143",
+                        "primary-container": "#0f172a",
+                        "inverse-primary": "#565e74",
+                        "secondary-container": "#eec200",
+                        "on-tertiary": "#233144",
+                        "on-tertiary-container": "#738298",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-container-highest": "#273647",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary": "#283044",
+                        "on-background": "#d4e4fa",
+                        "surface-variant": "#273647",
+                        "primary": "#bec6e0",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "on-primary-container": "#798098",
+                        "on-secondary-container": "#645000",
+                        "surface-container-lowest": "#010f1f",
+                        "on-error": "#690005",
+                        "surface-tint": "#bec6e0",
+                        "inverse-surface": "#d4e4fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "md": "16px",
+                        "container-margin": "20px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .bar-transition {
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body {
+            background-color: #051424;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-md antialiased pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-md">
+<div class="flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-white/10 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a confident tow truck driver in his late 30s wearing a dark navy utility uniform with yellow safety accents. He has a friendly yet focused expression, set against a blurred urban background at twilight with soft street lights. The lighting is crisp and modern, matching a premium dark-mode UI aesthetic with high contrast and deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOzLm2jH9Bz1XjYhL57gtov0fIRk1536-0uTYM2TcAQFDrPlX9tO_Ht4Nu2hYY2U7VPFdx_yRhhLNsqmQ-i5Gy6ASOY0Ij-jgJQawB2RuxBbbRzo5zn_3Kb7DKILBBMRn2qvb3_zfQV0jTpPkvt3N5VmPk5t8a2_wj8tQIXOUzF_3XxP9KObH9N7iH5rIBt9SrSLmH6Sm-X7BSeANfzvTBqNoRRNuNK1nijBIU6n9DAvtsDx9xWnTdGGh3dDgd8yKVsx38ElUDl9Y"/>
+</div>
+<span class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">GoDriver</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="px-container-margin pt-lg space-y-lg">
+<!-- Weekly Earnings Summary Card -->
+<section class="glass-card rounded-xl p-lg shadow-xl">
+<div class="flex flex-col gap-base">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Total Earnings</span>
+<div class="flex items-baseline gap-xs">
+<span class="text-headline-xl font-headline-xl text-secondary">$2,482.50</span>
+<span class="text-label-md font-label-md text-secondary-fixed bg-secondary-container/10 px-xs py-0.5 rounded-full">+12% vs LW</span>
+</div>
+</div>
+<!-- Simple Bar Chart -->
+<div class="mt-xl h-40 flex items-end justify-between gap-xs">
+<!-- Bars are manually scaled to mimic data -->
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[40%]">
+<div class="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant">M</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[65%]">
+<div class="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant">T</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[55%]">
+<div class="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant">W</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[85%]">
+<div class="absolute inset-0 bg-secondary/60 group-hover:bg-secondary/80 transition-colors"></div>
+</div>
+<span class="text-[10px] font-medium text-secondary font-bold">T</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[45%]">
+<div class="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant">F</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[95%]">
+<div class="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant">S</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[70%]">
+<div class="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant">S</span>
+</div>
+</div>
+<!-- Stats Sub-Row -->
+<div class="grid grid-cols-2 gap-md mt-lg pt-lg border-t border-white/5">
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant block">Jobs Completed</span>
+<span class="text-title-lg font-title-lg text-on-surface">34</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant block">Active Hours</span>
+<span class="text-title-lg font-title-lg text-on-surface">42.5h</span>
+</div>
+</div>
+</section>
+<!-- Performance Section -->
+<section class="space-y-md">
+<h2 class="text-title-lg font-title-lg text-on-surface px-base">Performance</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Average Rating Card -->
+<div class="glass-card rounded-xl p-md flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant">Avg. Rating</span>
+<span class="text-body-lg font-bold block">4.9 / 5.0</span>
+</div>
+</div>
+<div class="h-1.5 w-16 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[98%]"></div>
+</div>
+</div>
+<!-- Acceptance Rate -->
+<div class="glass-card rounded-xl p-md flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant">Acceptance</span>
+<span class="text-body-lg font-bold block">94%</span>
+</div>
+</div>
+<div class="h-1.5 w-16 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[94%]"></div>
+</div>
+</div>
+<!-- Cancellation Rate -->
+<div class="glass-card rounded-xl p-md flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">cancel</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant">Cancellation</span>
+<span class="text-body-lg font-bold block">2%</span>
+</div>
+</div>
+<div class="h-1.5 w-16 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error w-[2%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Payout History Preview -->
+<section class="space-y-md">
+<div class="flex justify-between items-center px-base">
+<h2 class="text-title-lg font-title-lg text-on-surface">Recent Payouts</h2>
+<button class="text-label-lg font-label-lg text-secondary">View All</button>
+</div>
+<div class="space-y-sm">
+<div class="glass-card rounded-xl p-md flex items-center justify-between group cursor-pointer hover:bg-surface-variant/20 transition-all">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance</span>
+</div>
+<div>
+<span class="text-label-lg font-label-lg block">Bank Deposit</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Oct 24, 2023 • Processing</span>
+</div>
+</div>
+<span class="text-body-lg font-bold">+$842.10</span>
+</div>
+<div class="glass-card rounded-xl p-md flex items-center justify-between group cursor-pointer hover:bg-surface-variant/20 transition-all">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance</span>
+</div>
+<div>
+<span class="text-label-lg font-label-lg block">Bank Deposit</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Oct 17, 2023 • Completed</span>
+</div>
+</div>
+<span class="text-body-lg font-bold">+$910.40</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe bg-surface/90 dark:bg-surface/90 backdrop-blur-xl border-t border-white/5 shadow-xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="text-label-md font-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+<span class="text-label-md font-label-md mt-1">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-label-md font-label-md mt-1">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-label-md font-label-md mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple animation for bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.group > div');
+            bars.forEach((bar, index) => {
+                const targetHeight = bar.style.height;
+                bar.style.height = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'height 1s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    bar.style.height = targetHeight;
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>

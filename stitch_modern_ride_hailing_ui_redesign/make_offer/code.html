@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#2c3a4c",
+            "surface-container-lowest": "#010f1f",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-primary": "#283044",
+            "on-secondary-fixed": "#231b00",
+            "surface-variant": "#273647",
+            "on-error": "#690005",
+            "on-secondary-container": "#645000",
+            "error-container": "#93000a",
+            "primary-fixed": "#dae2fd",
+            "inverse-primary": "#565e74",
+            "surface-container-low": "#0d1c2d",
+            "on-tertiary": "#233144",
+            "on-surface": "#d4e4fa",
+            "tertiary-fixed-dim": "#b9c7e0",
+            "on-primary-fixed": "#131b2e",
+            "background": "#051424",
+            "tertiary-container": "#09182a",
+            "surface-dim": "#051424",
+            "on-secondary": "#3c2f00",
+            "surface-container": "#122131",
+            "on-tertiary-container": "#738298",
+            "tertiary-fixed": "#d5e3fd",
+            "on-background": "#d4e4fa",
+            "secondary": "#ffe083",
+            "surface": "#051424",
+            "on-surface-variant": "#c6c6cd",
+            "outline-variant": "#45464d",
+            "secondary-container": "#eec200",
+            "primary": "#bec6e0",
+            "outline": "#909097",
+            "on-secondary-fixed-variant": "#574500",
+            "on-primary-container": "#798098",
+            "on-error-container": "#ffdad6",
+            "primary-fixed-dim": "#bec6e0",
+            "on-tertiary-fixed": "#0d1c2f",
+            "surface-container-highest": "#273647",
+            "on-tertiary-fixed-variant": "#3a485c",
+            "secondary-fixed": "#ffe083",
+            "tertiary": "#b9c7e0",
+            "primary-container": "#0f172a",
+            "secondary-fixed-dim": "#eec200",
+            "inverse-surface": "#d4e4fa",
+            "inverse-on-surface": "#233143",
+            "surface-tint": "#bec6e0",
+            "surface-container-high": "#1c2b3c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xl": "32px",
+            "gutter": "16px",
+            "container-margin": "20px",
+            "lg": "24px",
+            "sm": "12px",
+            "md": "16px",
+            "xs": "8px",
+            "base": "4px"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-xl": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .map-dimmer {
+      background: radial-gradient(circle at center, rgba(5, 20, 36, 0.4) 0%, rgba(5, 20, 36, 0.9) 100%);
+    }
+    .input-naira::before {
+      content: '₦';
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ffe083;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary selection:text-on-secondary overflow-hidden">
+<!-- Background Map Layer -->
+<div class="fixed inset-0 z-0">
+<div class="absolute inset-0 map-dimmer z-10"></div>
+<img class="w-full h-full object-cover grayscale opacity-40" data-alt="A high-contrast dark mode vector map of Lagos, Nigeria, showcasing a dense urban grid with roads highlighted in deep slate and water bodies in midnight navy. Small glowing yellow markers indicate active vehicle positions across the Admiralty Way area. The overall aesthetic is clean, professional, and technologically advanced with a premium nocturnal atmosphere." data-location="Lagos, Nigeria" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp-SCCawpoHlA1dqxsvIGXFBHS1mnLpStywK6_nayAowwQP3cxbheHlKqIFXhgSrLi2saokM34cL6Py2DjRI7n6UtMwUKPzlW2PTIeHPf8tyMjgDmiFGIeEou0Jt0MKguxboIrvpk-TQDJt3hLHb3oFbR0oSHra2RwiolL-_rS-sfo-8c13NWue4xTn549ZKf6QmwV50LKKsbgjsiR-0jjKsrwAdWPYGQm-jiSiyx14p9UFtp0QDT5IpSRv7l-Q48-lkJ0ARlcZFk"/>
+</div>
+<!-- Shared Component: TopAppBar -->
+<header class="flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-secondary/20 bg-surface-container">
+<img alt="Driver Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe5XiQEYKO5qv4fmUfQ22Aqb1OiJjqdP12kN9Tumtrn2BJpt-HxY3o8qbFi5XAcu_X9g9_z8xxfjgloa2y7CbyxUvyjTokO6Lh5dcuZ7PIp0iYLTWPkHuSzhCkQ7hJ4mjC1rU7JDN0xgpFXtRMf_kLVwKHz9LBCogov97IXDbMa2FMGJLnSbzSAUj6eS8G8kq3_zfMQShV_Dp293KAddx6nPGmyBMHSZHuEJGUu2cGTq3pEPkc27xU9RtGoGWEiPv37zdDXT-xjRo"/>
+</div>
+<span class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">GoDriver</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 active:scale-95 duration-100 transition-all text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative h-[calc(100vh-64px)] w-full flex flex-col justify-end">
+<!-- Contextual Information (Floating above sheet) -->
+<div class="px-container-margin mb-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="bg-surface-container-high/60 glass-effect p-md rounded-xl border border-white/5 shadow-2xl inline-flex items-center gap-sm">
+<div class="bg-secondary/10 p-xs rounded-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Estimated Job Value</p>
+<p class="text-title-lg font-title-lg text-white">₦15,000 - ₦22,000</p>
+</div>
+</div>
+</div>
+<!-- Bottom Sheet Shell -->
+<section class="w-full bg-surface/90 glass-effect rounded-t-[32px] border-t border-white/10 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] z-40 pb-xl max-w-2xl mx-auto">
+<!-- Handle -->
+<div class="w-full flex justify-center py-md">
+<div class="w-10 h-1 rounded-full bg-white/20"></div>
+</div>
+<div class="px-lg pt-base">
+<!-- Header -->
+<div class="mb-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-white mb-base">Enter Your Offer</h1>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="font-label-lg text-label-lg">Pickup: 42 Admiralty Way, Lekki</span>
+</div>
+</div>
+<!-- Numeric Input Section -->
+<div class="relative mb-xl">
+<div class="input-naira group">
+<input autofocus="" class="w-full bg-surface-container-highest/50 border-2 border-transparent focus:border-secondary focus:ring-0 rounded-2xl py-lg pl-[56px] pr-lg text-[40px] font-black text-white placeholder:text-white/10 transition-all duration-300" id="priceInput" placeholder="0.00" type="number"/>
+</div>
+<p class="mt-sm text-label-md font-label-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">info</span>
+            Service fee of 5% will be deducted upon job completion.
+          </p>
+</div>
+<!-- Job Summary Card -->
+<div class="bg-surface-container-low/40 rounded-2xl p-md border border-white/5 mb-xl flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">distance</span>
+<span class="font-body-md text-body-md text-on-surface">3.2 km to pickup</span>
+</div>
+<div class="bg-tertiary-container text-tertiary px-sm py-base rounded-full font-label-md text-label-md">
+              High Demand
+            </div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">auto_towing</span>
+<span class="font-body-md text-body-md text-on-surface">SUV / Light Truck</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-md">
+<button class="flex-[1] bg-secondary text-on-secondary font-bold py-lg rounded-2xl flex items-center justify-center gap-sm active:scale-95 transition-transform shadow-lg shadow-secondary/20 hover:brightness-110">
+<span class="material-symbols-outlined">send</span>
+<span class="uppercase tracking-tight text-label-lg">Send Offer</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Shared Component: BottomNavBar (Filtered based on current context: Suppressed for transaction) -->
+<!-- Note: Following "The Destination Rule", BottomNavBar is suppressed here because this is a focused transactional task -->
+<script>
+    // Micro-interaction: Dynamic number formatting or visual feedback
+    const priceInput = document.getElementById('priceInput');
+    priceInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      if (val > 50000) {
+        priceInput.classList.add('text-error');
+        priceInput.classList.remove('text-white');
+      } else {
+        priceInput.classList.remove('text-error');
+        priceInput.classList.add('text-white');
+      }
+    });
+
+    // Subtle parallax effect on background map based on mouse or tilt
+    document.addEventListener('mousemove', (e) => {
+      const x = (window.innerWidth / 2 - e.pageX) / 50;
+      const y = (window.innerHeight / 2 - e.pageY) / 50;
+      const map = document.querySelector('img[data-location]');
+      if(map) {
+        map.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+      }
+    });
+  </script>
+</body></html>

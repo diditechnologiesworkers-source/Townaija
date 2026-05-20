@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tow Naija | Professional Road Assistance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #051424;
+            color: #d4e4fa;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(5, 20, 36, 0) 0%, rgba(5, 20, 36, 0.9) 70%, #051424 100%);
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#283044",
+                        "on-surface": "#d4e4fa",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "surface-container-high": "#1c2b3c",
+                        "on-background": "#d4e4fa",
+                        "primary-fixed": "#dae2fd",
+                        "error-container": "#93000a",
+                        "secondary": "#ffe083",
+                        "surface-container-highest": "#273647",
+                        "outline": "#909097",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-fixed-dim": "#eec200",
+                        "secondary-fixed": "#ffe083",
+                        "tertiary-container": "#09182a",
+                        "on-error": "#690005",
+                        "surface-tint": "#bec6e0",
+                        "on-secondary": "#3c2f00",
+                        "on-surface-variant": "#c6c6cd",
+                        "surface-container-lowest": "#010f1f",
+                        "primary": "#bec6e0",
+                        "on-tertiary": "#233144",
+                        "surface-container": "#122131",
+                        "on-primary-container": "#798098",
+                        "inverse-primary": "#565e74",
+                        "on-secondary-fixed": "#231b00",
+                        "surface-variant": "#273647",
+                        "surface-dim": "#051424",
+                        "surface-container-low": "#0d1c2d",
+                        "inverse-surface": "#d4e4fa",
+                        "inverse-on-surface": "#233143",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface": "#051424",
+                        "tertiary": "#b9c7e0",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-secondary-container": "#645000",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#0f172a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "secondary-container": "#eec200",
+                        "background": "#051424",
+                        "on-tertiary-container": "#738298",
+                        "surface-bright": "#2c3a4c",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#45464d",
+                        "on-primary-fixed": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "gutter": "16px",
+                        "xs": "8px",
+                        "md": "16px",
+                        "container-margin": "20px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center justify-center p-0 m-0 selection:bg-secondary selection:text-on-primary">
+<!-- Hero Section with Background Image -->
+<div class="relative w-full h-screen overflow-hidden flex flex-col">
+<!-- Top App Bar (From Shared Components Guide) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-md bg-transparent">
+<div class="flex items-center gap-2">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary tracking-tighter">Tow Naija</span>
+</div>
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center bg-surface-container-high overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</header>
+<!-- Main Hero Image Content -->
+<div class="absolute inset-0 z-0">
+<img alt="Modern Tow Truck Scene" class="w-full h-full object-cover grayscale-[20%] brightness-[0.7]" data-alt="A high-end, cinematic shot of a professional yellow and black tow truck providing assistance on a sleek urban highway at dusk. The scene is illuminated by glowing blue street lights and the truck's vibrant emergency beacons. The atmosphere is premium and authoritative, featuring a palette of deep navy blues, blacks, and electric yellow. The lighting is soft yet high-contrast, creating a sophisticated technological mood consistent with a modern logistics application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0z7J4FehV7OljLDikWdxwNXJeTjbrXc4m3sSefVcTkpSaZiZlQmu_To0Cd-akGZr1e1YT20lOCHxuRneJh-oNPN-zQdRuIlW7Z5Fh1nx2hs66Rod3BMoyVpX-MDfAyWJruey7NpQpwuErhLA9rPPMMrpw4vZpzccoMu2Ogz9OJ4VTPsYxF1NpZ_Gl1sIY-iHOD9hRMNPKCBRlVIHF3pObgDASbYd-a6bnJu1WSHo7F9ZoBURUqIEEgtjFpq8_OPmD0-eYZ1tO3v4"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<!-- Content Canvas -->
+<div class="relative z-10 mt-auto px-container-margin pb-[env(safe-area-inset-bottom,24px)] mb-xl w-full max-w-lg mx-auto">
+<!-- Branding/Value Prop -->
+<div class="mb-lg space-y-md">
+<div class="inline-flex items-center px-md py-xs bg-surface-container-highest/60 backdrop-blur-md rounded-full border border-white/5">
+<span class="material-symbols-outlined text-secondary text-md mr-2">verified_user</span>
+<span class="font-label-lg text-label-lg text-on-surface">Premium Road Assistance</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight">
+                    Never Get Stranded <br/>
+<span class="text-secondary">On The Road</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[90%]">
+                    Experience lightning-fast towing and professional mechanical support across Lagos at the tap of a button.
+                </p>
+</div>
+<!-- Onboarding Interactions -->
+<div class="space-y-md">
+<button class="w-full py-lg bg-secondary text-on-primary font-headline-lg-mobile text-headline-lg-mobile rounded-xl flex items-center justify-center gap-3 transition-all duration-200 active:scale-95 glow-effect" onclick="this.style.transform='scale(0.95)'">
+                    Get Started
+                    <span class="material-symbols-outlined font-bold">arrow_forward</span>
+</button>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-2 py-md px-md rounded-xl glass-panel border border-white/10 font-label-lg text-label-lg text-on-surface transition-all hover:bg-white/10 active:scale-95">
+<span class="material-symbols-outlined">login</span>
+                        Login
+                    </button>
+<button class="flex items-center justify-center gap-2 py-md px-md rounded-xl glass-panel border border-white/10 font-label-lg text-label-lg text-on-surface transition-all hover:bg-white/10 active:scale-95">
+<span class="material-symbols-outlined">local_shipping</span>
+                        Be a Driver
+                    </button>
+</div>
+</div>
+<!-- Social/Secondary Info -->
+<div class="mt-xl flex flex-col items-center gap-md">
+<p class="font-label-md text-label-md text-on-surface-variant opacity-60">
+                    Trusted by 50,000+ Nigerian Drivers
+                </p>
+<div class="flex gap-lg opacity-40">
+<span class="material-symbols-outlined">security</span>
+<span class="material-symbols-outlined">location_on</span>
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Background Elements -->
+<div class="fixed top-[15%] -right-[10%] w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-[5%] -left-[10%] w-[300px] h-[300px] bg-primary/5 rounded-full blur-[80px] pointer-events-none"></div>
+<script>
+        // Simple micro-interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            const heroContent = document.querySelector('.relative.z-10');
+            heroContent.style.opacity = '0';
+            heroContent.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                heroContent.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+                heroContent.style.opacity = '1';
+                heroContent.style.transform = 'translateY(0)';
+            }, 300);
+        });
+
+        // Add haptic feedback simulation
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(10);
+                }
+            });
+        });
+    </script>
+</body></html>

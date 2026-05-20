@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>GoDriver | Nearby Requests</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Use the exact JSON-provided Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#2c3a4c",
+                    "surface-container-lowest": "#010f1f",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary": "#283044",
+                    "on-secondary-fixed": "#231b00",
+                    "surface-variant": "#273647",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#645000",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-primary": "#565e74",
+                    "surface-container-low": "#0d1c2d",
+                    "on-tertiary": "#233144",
+                    "on-surface": "#d4e4fa",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "on-primary-fixed": "#131b2e",
+                    "background": "#051424",
+                    "tertiary-container": "#09182a",
+                    "surface-dim": "#051424",
+                    "on-secondary": "#3c2f00",
+                    "surface-container": "#122131",
+                    "on-tertiary-container": "#738298",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-background": "#d4e4fa",
+                    "secondary": "#ffe083",
+                    "surface": "#051424",
+                    "on-surface-variant": "#c6c6cd",
+                    "outline-variant": "#45464d",
+                    "secondary-container": "#eec200",
+                    "primary": "#bec6e0",
+                    "outline": "#909097",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-container": "#798098",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface-container-highest": "#273647",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "secondary-fixed": "#ffe083",
+                    "tertiary": "#b9c7e0",
+                    "primary-container": "#0f172a",
+                    "secondary-fixed-dim": "#eec200",
+                    "inverse-surface": "#d4e4fa",
+                    "inverse-on-surface": "#233143",
+                    "surface-tint": "#bec6e0",
+                    "surface-container-high": "#1c2b3c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "lg": "24px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "xs": "8px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #051424; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(to top, #051424 0%, transparent 40%, transparent 100%);
+        }
+        .glass-sheet {
+            backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, 0.85);
+        }
+        .vehicle-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(250, 204, 21, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-md flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-secondary/20">
+<img alt="Driver Profile" data-alt="A professional close-up portrait of a male tow truck driver in his late 30s wearing a high-visibility branded navy vest. He has a confident, friendly expression. The background is a blurred urban setting with industrial elements. The lighting is bright and high-contrast, fitting a premium logistics app aesthetic with deep blue and yellow accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmCPaxIGFS4hxCZBCsf7jczdbudFFQfi10P1303gZ1qHbKOZ8RH922oxHDxwcOy0FRpnYM24nnBqIr5RRMiVMrKPZsGGBqf5CGpKnRwztOkWQX-uv_lkybE1deMWe9B8IpAshnpfblAWVtKFLCO5OW8fJFB9Ts9bcGOpmdF4rF4lBciJfnsEwJ5k8tJLTlZ4397X20wE2PoGiF7zTEbPcxPvK5lKPKlrv_bUitKyEgMxKvkBu1jG3GGXPGMz2yX8g7MLYiqMo-J_g"/>
+</div>
+<span class="text-title-lg font-title-lg font-bold text-secondary">GoDriver</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Map & List -->
+<main class="flex-1 relative overflow-hidden">
+<!-- Map Layer (Full Viewport) -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover grayscale opacity-40 contrast-125" data-alt="A sophisticated dark-mode digital map of a bustling metropolitan city like Chicago. The roads are rendered in slate-800, water in deep navy blue, and landmasses in near-black. Tiny glowing yellow dots represent active vehicles and service requests across the grid. The map is minimalist, high-contrast, and feels technologically advanced and authoritative." data-location="Chicago" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp18tBheBqcd2V0mR2gA4oblL4rWGAjGp-P2yx2QJtsmh-5NrNv7OMNoGeYf859ZSBgidKKcBDYCP5KhJ0L73rTbHLrzo1lq6AzVAIXHcVlyzVijfmrErk99HqP-pLKqmn9kyITUShMy_oJ8oGe8XL78R0GgdC9lh0yNezDPhX4K9JuZupcGyBwcSY4bJdvNNZSACuBU3TrZpXXJq0enLJSZb5hgmLYcaG5Gg3yyOy1p7YrcIviFbaEwfXgmb0KD9thx9n6whyAg4"/>
+<!-- Map Markers -->
+<div class="absolute top-[35%] left-[45%] z-10">
+<div class="relative flex items-center justify-center">
+<div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center vehicle-pulse shadow-lg">
+<span class="material-symbols-outlined text-surface text-[14px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="absolute -top-10 bg-surface-container px-base py-xs rounded-lg border border-white/10 shadow-xl">
+<span class="font-label-md text-label-md text-on-surface whitespace-nowrap">You</span>
+</div>
+</div>
+</div>
+<div class="absolute top-[20%] right-[30%] z-10">
+<span class="material-symbols-outlined text-error text-[32px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="absolute bottom-[40%] left-[20%] z-10">
+<span class="material-symbols-outlined text-error text-[32px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Floating Bottom Sheet (Nearby Requests) -->
+<section class="absolute bottom-0 left-0 right-0 z-20 glass-sheet rounded-t-[32px] max-h-[751px] flex flex-col shadow-2xl">
+<!-- Handle -->
+<div class="w-full flex justify-center py-sm">
+<div class="w-10 h-1 rounded-full bg-outline/30"></div>
+</div>
+<div class="px-gutter pb-xs">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Nearby Requests</h2>
+<p class="font-label-md text-label-md text-on-surface-variant mb-md">3 customers searching near you</p>
+</div>
+<!-- List of Customers -->
+<div class="flex-1 overflow-y-auto px-gutter pb-[120px] space-y-md">
+<!-- Request Item 1 -->
+<div class="bg-surface-container-high border border-white/5 rounded-xl p-md flex flex-col gap-md shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img alt="Jane N." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPPmxVubqmR7Ehu3zKz-GP2KhX0EDdv6zEMzKGZw7xDBTPX7Iu6U5F5KaN1NZI28LFWLeJiwkmQIKCJsD2Fo8t5z5qA82jqPEWOzwvNSkgW_tuUdZPnsxRey-KySVWNaE2s-6t2_bv-vbD_vEjEDHkBjH4QUvZqb4nEk8ciee10eoHcd4c1n7cVeTDVBJ-9ckm99V4xXBbTK2g5jyQpE_UV62qt9mCqDsstLN4iMpDJVs98GKI-bhUrvie2Gu5qOtbSjjx6Ye3caY"/>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Jane N. <span class="text-on-surface-variant font-normal text-body-md">• 2.4km</span></h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">directions_car</span>
+<span class="font-label-md text-label-md">Toyota Camry • Silver</span>
+</div>
+</div>
+</div>
+<div class="bg-error/10 text-error px-sm py-base rounded-full border border-error/20">
+<span class="font-label-md text-label-md">Urgent</span>
+</div>
+</div>
+<div class="flex items-start gap-xs bg-surface-container-lowest p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">452 W Madison St, Downtown Chicago</span>
+</div>
+<button class="w-full bg-secondary text-surface-container-lowest font-bold py-md rounded-xl active:scale-[0.98] transition-transform hover:brightness-110 shadow-[0_0_20px_rgba(250,204,21,0.2)]">
+                        Make Offer
+                    </button>
+</div>
+<!-- Request Item 2 -->
+<div class="bg-surface-container-high border border-white/5 rounded-xl p-md flex flex-col gap-md shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img alt="Marcus T." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1agPUPXlFdZ9ncWgqw3UklRSwPl1aqiazO3QJDypY8A2ZHOGlBZIRmy2ZIKdzOdvudmZIANUS33KhS_NBPntaZqNnhiU8n-LshKV6-tZNLAWKbIkhgOCdfVPNSSC-ARvrPwiA_cyuAC6yVOm-A-qGVv6HWZP-X-t-nbS2rx-KwDN8FYNpGVVBGxoHSTuI5v1E6dvDixoORWYRybDQQqCZjlviy41PlKqFvKucUcTcYddm0DFe-0rR2BkdtfVFtnbGNgD5lCTJ6Ik"/>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Marcus T. <span class="text-on-surface-variant font-normal text-body-md">• 5.1km</span></h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">directions_car</span>
+<span class="font-label-md text-label-md">Honda Civic • Blue</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-xs bg-surface-container-lowest p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">1200 N Lake Shore Dr, Gold Coast</span>
+</div>
+<button class="w-full bg-secondary text-surface-container-lowest font-bold py-md rounded-xl active:scale-[0.98] transition-transform hover:brightness-110">
+                        Make Offer
+                    </button>
+</div>
+<!-- Request Item 3 -->
+<div class="bg-surface-container-high border border-white/5 rounded-xl p-md flex flex-col gap-md shadow-sm opacity-90">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img alt="Elena R." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9eaVE9DuDE3WgmLBgCS-rwxIL9ZBFhlVjXK-gRK88i03YSqXSAJEai6RhrnSL6_9xrD8HSkaLLHjfOGNcJ39ECrJ1VWp9ZeBPxEDtVqt_Qiqt_NjqpJ0r1VZsi6_bojW9n_Eml0Z51IN1MaV5y8CS7lPo9w5Y57MZouhLhx-BrkoTs304dUR-ed9qIGXuKP_3Ikg85My1zBQmq_G6cavpkyZTVhf1OH_cKRri7qcE0KQjrSIhZAbbZvjyOYWDngfuFtBwiaIHdFM"/>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Elena R. <span class="text-on-surface-variant font-normal text-body-md">• 8.7km</span></h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">directions_car</span>
+<span class="font-label-md text-label-md">Ford F-150 • Black</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-xs bg-surface-container-lowest p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">Oak Park Mall, Parking Lot B</span>
+</div>
+<button class="w-full bg-secondary text-surface-container-lowest font-bold py-md rounded-xl active:scale-[0.98] transition-transform hover:brightness-110">
+                        Make Offer
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Contextual Go Online/Offline -->
+<button class="fixed right-gutter bottom-[100px] z-30 w-14 h-14 bg-primary-container text-primary rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.4)] flex items-center justify-center border border-primary/20 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">radar</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="bg-surface/90 dark:bg-surface/90 backdrop-blur-xl border-t border-white/5 shadow-xl fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe h-[80px]">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1 scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md mt-base">Dashboard</span>
+</a>
+<!-- Jobs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-md font-label-md mt-base">Jobs</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md mt-base">Earnings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md mt-base">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction logic for "Make Offer"
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.innerText.includes('Make Offer')) {
+                btn.addEventListener('click', (e) => {
+                    const originalText = btn.innerText;
+                    btn.innerText = 'Sending Offer...';
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50');
+                    
+                    setTimeout(() => {
+                        btn.innerText = 'Offer Sent!';
+                        btn.classList.remove('bg-secondary');
+                        btn.classList.add('bg-tertiary-container', 'text-tertiary');
+                        
+                        // Small success feedback
+                        const h3 = e.target.closest('.bg-surface-container-high').querySelector('h3');
+                        h3.innerHTML += ' <span class="text-secondary text-sm">✓</span>';
+                    }, 1200);
+                });
+            }
+        });
+
+        // Atmospheric parallax on map (subtle)
+        document.addEventListener('mousemove', (e) => {
+            const map = document.querySelector('main > div > img');
+            const x = (window.innerWidth / 2 - e.pageX) / 100;
+            const y = (window.innerHeight / 2 - e.pageY) / 100;
+            map.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body></html>

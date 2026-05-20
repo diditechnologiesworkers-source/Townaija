@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Tow Naija | Driver Matching</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-ring {
+            animation: pulse 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .custom-map-bg {
+            background-color: #051424;
+            background-image: radial-gradient(circle at 50% 50%, #122131 0%, #051424 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#283044",
+                      "on-surface": "#d4e4fa",
+                      "on-tertiary-fixed": "#0d1c2f",
+                      "on-tertiary-fixed-variant": "#3a485c",
+                      "surface-container-high": "#1c2b3c",
+                      "on-background": "#d4e4fa",
+                      "primary-fixed": "#dae2fd",
+                      "error-container": "#93000a",
+                      "secondary": "#ffe083",
+                      "surface-container-highest": "#273647",
+                      "outline": "#909097",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "secondary-fixed-dim": "#eec200",
+                      "secondary-fixed": "#ffe083",
+                      "tertiary-container": "#09182a",
+                      "on-error": "#690005",
+                      "surface-tint": "#bec6e0",
+                      "on-secondary": "#3c2f00",
+                      "on-surface-variant": "#c6c6cd",
+                      "surface-container-lowest": "#010f1f",
+                      "primary": "#bec6e0",
+                      "on-tertiary": "#233144",
+                      "surface-container": "#122131",
+                      "on-primary-container": "#798098",
+                      "inverse-primary": "#565e74",
+                      "on-secondary-fixed": "#231b00",
+                      "surface-variant": "#273647",
+                      "surface-dim": "#051424",
+                      "surface-container-low": "#0d1c2d",
+                      "inverse-surface": "#d4e4fa",
+                      "inverse-on-surface": "#233143",
+                      "on-secondary-fixed-variant": "#574500",
+                      "surface": "#051424",
+                      "tertiary": "#b9c7e0",
+                      "tertiary-fixed": "#d5e3fd",
+                      "on-secondary-container": "#645000",
+                      "on-error-container": "#ffdad6",
+                      "primary-container": "#0f172a",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed-dim": "#b9c7e0",
+                      "secondary-container": "#eec200",
+                      "background": "#051424",
+                      "on-tertiary-container": "#738298",
+                      "surface-bright": "#2c3a4c",
+                      "error": "#ffb4ab",
+                      "outline-variant": "#45464d",
+                      "on-primary-fixed": "#131b2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "gutter": "16px",
+                      "xs": "8px",
+                      "md": "16px",
+                      "container-margin": "20px",
+                      "xl": "32px",
+                      "base": "4px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "label-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden h-screen w-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-md bg-transparent">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container/50 glass-card text-on-surface hover:opacity-80 transition-all active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-title-lg text-title-lg-mobile text-on-surface">Tow Naija</h1>
+<div class="w-10 h-10 rounded-full border-2 border-secondary overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsII5jBN5r9i1xLwPUGSLRItdF-9LJ30gI5OV5jejz0Gw5LsaF0fJL6LZ-G6eTmkraO04urJT34E9-3LLrMEd_w3gsfWfB0WWd15qBH_9cEiyPnNitr6gy_3Cx6MEFKJRdGUJJO1H5IQr-QLsnnm9qJJFJe-qL8g7RrWoszhCZTRUo_t2rJev_Ceox77wh432LOXLJSCGJwt98eeC1OqZEzKXWtO3VZCHzefCUdFaOKCeaYAdmBH8uM6nL4ahTyVkEnQDttkEG9kA"/>
+</div>
+</header>
+<!-- Map Canvas Area -->
+<main class="flex-grow relative w-full h-full custom-map-bg overflow-hidden">
+<!-- Mock Map Visuals (Using Gradients and Shapes since we can't use real maps) -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_RbRebkTswnBnkTovS6Ep7R3V1VXsHujHyTrsfpkGGZDe6kmX01JsLHJ0xh_SeUaacCJrEFFvuHG5NjVUvNAR1EIriMG6Sto4WFkp3zHtdhbguzqgi6LdkIJIY_RwWliOr0v924lbew2JRJUBERe-D27XsRCHqIdx0LUBS0CuJmVYMrSaXpRsZF7hKAxFwY61Psj2ovExh8ldfMQBbIP3vpJF0sWQe32Vg_Mm2YcrGdltfzUeHDl78-A1rQECCILi9-KVWROAkIM');"></div>
+<!-- Scanning Animation Center -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<!-- Pulsing Rings -->
+<div class="absolute w-64 h-64 border-2 border-secondary/30 rounded-full pulse-ring"></div>
+<div class="absolute w-96 h-96 border border-secondary/20 rounded-full pulse-ring" style="animation-delay: 0.5s;"></div>
+<div class="absolute w-[30rem] h-[30rem] border border-secondary/10 rounded-full pulse-ring" style="animation-delay: 1s;"></div>
+<!-- User Location Marker -->
+<div class="relative z-10 w-8 h-8 bg-secondary rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(250,204,21,0.6)]">
+<span class="material-symbols-outlined text-on-secondary text-sm">person_pin_circle</span>
+</div>
+</div>
+<!-- Simulated Nearby Driver Markers -->
+<div class="absolute top-[30%] left-[20%] animate-bounce" style="animation-duration: 3s;">
+<span class="material-symbols-outlined text-secondary text-3xl drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="absolute bottom-[40%] right-[15%] animate-pulse" style="animation-duration: 4s;">
+<span class="material-symbols-outlined text-secondary text-3xl drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<!-- Status Indicator Overlay -->
+<div class="absolute top-24 left-1/2 -translate-x-1/2 w-full px-container-margin flex justify-center">
+<div class="glass-card px-lg py-sm rounded-full flex items-center gap-xs border border-secondary/20">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="font-label-lg text-label-lg text-secondary">Searching for nearby drivers...</span>
+</div>
+</div>
+</main>
+<!-- Bottom Sheet Content -->
+<div class="fixed bottom-0 left-0 w-full z-50 glass-card rounded-t-[32px] shadow-2xl transition-transform duration-500 transform translate-y-0 max-h-[618px] flex flex-col">
+<!-- Handle -->
+<div class="w-full flex justify-center py-4">
+<div class="w-10 h-1 bg-outline-variant/50 rounded-full"></div>
+</div>
+<!-- Driver Profiles Container -->
+<div class="px-container-margin pb-xl overflow-y-auto">
+<div class="flex flex-col gap-md">
+<h3 class="font-title-lg text-title-lg-mobile text-on-surface px-1">Available Drivers</h3>
+<!-- Driver Card 1 -->
+<div class="flex items-center p-md bg-surface-container-high rounded-xl border border-outline-variant/10 hover:border-secondary/30 transition-all cursor-pointer"><div class="w-14 h-14 rounded-full overflow-hidden mr-md border-2 border-secondary/20">
+<img alt="Adegoke B." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDvTT1x4dZaFB0ltjoYbZW_uhAi5gysCHfNz3Et5JJWZhECrwAWKNcYJkWoyGIocTIH58-fdNPTbHwyL6n3sAb5gcd-09Hk5di932_q_7Ai2-yTWO99zJBTcHfq_eTUwPp6rV2VpyUdxerywB15w9iChsAQOPm9qS26llpaxsecRoMyzgQWijvX319P3JYEDIF4VZyC7nvx-8tl5hkcZ7VMopI62T88I35elrd9y0Ga062Ocoo5vjjSV2lwmzSjDiLQmtymbHh0FE"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-label-lg text-label-lg text-on-surface">Adegoke B.</h4>
+<div class="flex items-center bg-secondary/10 px-xs py-0.5 rounded text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-1">4.9</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant">Flatbed Tow • 2 mins away</p>
+<div class="mt-1 flex items-baseline gap-1">
+<span class="text-xs text-on-surface-variant">Offer:</span>
+<p class="text-lg font-bold text-secondary">₦12,000</p>
+</div>
+</div>
+<button class="ml-md bg-secondary text-on-secondary px-md py-xs rounded-lg font-bold text-sm active:scale-95 transition-transform uppercase">
+                        CHOOSE
+                    </button></div>
+<!-- Driver Card 2 -->
+<div class="flex items-center p-md bg-surface-container-high rounded-xl border border-outline-variant/10 hover:border-secondary/30 transition-all cursor-pointer"><div class="w-14 h-14 rounded-full overflow-hidden mr-md border-2 border-secondary/20">
+<img alt="Emeka J." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqQ7rKc8lABwTAaMBvaYytQ7SuGfFNz8-gYvbC4PJLasRfW_8kxjkGEu-1lYrcKdDJUZfx-d-b9h3-EDpan1dM_0Dv-LcnTfwSJ_Q8KwenxOhJgXlAG-l2CENp2vSXiBry8rWSMt_Ctb3Q7SDCSkHtb9SC_1A9veDRDruQsvSC4RQhW1TrC6aEvI1_RH8dz7dkpmE-pVdyWizKAD7UciIi8RKQVHnBlJaVdiH_YWGkJYMVWQGuVfopMi7eUmcfHMCg9f3jBpJxU1U"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-label-lg text-label-lg text-on-surface">Emeka J.</h4>
+<div class="flex items-center bg-secondary/10 px-xs py-0.5 rounded text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-1">4.7</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant">Hook &amp; Chain • 5 mins away</p>
+<div class="mt-1 flex items-baseline gap-1">
+<span class="text-xs text-on-surface-variant">Offer:</span>
+<p class="text-lg font-bold text-secondary">₦9,000</p>
+</div>
+</div>
+<button class="ml-md bg-secondary text-on-secondary px-md py-xs rounded-lg font-bold text-sm active:scale-95 transition-transform uppercase">
+                        CHOOSE
+                    </button></div>
+<!-- Cancel Button Section -->
+<button class="w-full py-md mt-md text-error font-label-lg text-label-lg border-2 border-error/30 rounded-xl hover:bg-error/5 transition-colors active:scale-95">
+                    Cancel Search
+                </button>
+</div>
+</div>
+<!-- Safe area padding for mobile -->
+<div class="h-8 bg-surface-container-high"></div>
+</div>
+<!-- Background Decoration Overlay for Atmosphere -->
+<div class="fixed inset-0 pointer-events-none">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute top-1/2 -right-24 w-64 h-64 bg-secondary/10 rounded-full blur-[100px]"></div>
+</div>
+<script>
+        // Micro-interaction: Periodic update to simulate "searching"
+        const driverContainer = document.querySelector('.px-container-margin.pb-xl');
+        
+        // Initial state
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Tow Naija matching screen initialized");
+        });
+
+        // Add a fake "new driver found" behavior after 3 seconds
+        setTimeout(() => {
+            const newDriver = document.createElement('div');
+            newDriver.className = "flex items-center p-md bg-surface-container-high rounded-xl border border-secondary/50 shadow-[0_0_15px_rgba(250,204,21,0.2)] animate-pulse mb-md";
+            newDriver.innerHTML = `
+                <div class="w-14 h-14 rounded-full overflow-hidden mr-md border-2 border-secondary/20">
+                    <img src="https://avatar.iran.liara.run/public/12" alt="Tunde K." class="w-full h-full object-cover">
+                </div>
+                <div class="flex-grow">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-label-lg text-label-lg text-on-surface">Tunde K. (Newly Found)</h4>
+                        <div class="flex items-center bg-secondary/10 px-xs py-0.5 rounded text-secondary">
+                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs font-bold ml-1">5.0</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-on-surface-variant">Wheel-Lift Tow • 1 min away</p>
+                    <p class="text-sm font-bold text-secondary mt-1">₦8,000 - ₦13,000</p>
+                </div>
+                <button class="ml-md bg-secondary text-on-secondary px-md py-xs rounded-lg font-bold text-sm active:scale-95 transition-transform">
+                    CHOOSE
+                </button>
+            `;
+            const container = driverContainer.querySelector('.flex.flex-col.gap-md');
+            const firstChild = container.querySelector('h3').nextElementSibling;
+            container.insertBefore(newDriver, firstChild);
+            
+            // Remove pulse after 2 seconds
+            setTimeout(() => newDriver.classList.remove('animate-pulse'), 2000);
+        }, 3000);
+    </script>
+</body></html>

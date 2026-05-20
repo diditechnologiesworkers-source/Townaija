@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoDriver - Vehicle Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed": "#ffe083",
+                    "tertiary-container": "#09182a",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#eec200",
+                    "surface-container-low": "#0d1c2d",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-surface-variant": "#c6c6cd",
+                    "on-surface": "#d4e4fa",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-container": "#122131",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#45464d",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface": "#051424",
+                    "on-secondary": "#3c2f00",
+                    "background": "#051424",
+                    "tertiary": "#b9c7e0",
+                    "surface-container-high": "#1c2b3c",
+                    "surface-bright": "#2c3a4c",
+                    "outline": "#909097",
+                    "surface-tint": "#bec6e0",
+                    "inverse-surface": "#d4e4fa",
+                    "surface-container-lowest": "#010f1f",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#645000",
+                    "on-primary-container": "#798098",
+                    "surface-variant": "#273647",
+                    "primary": "#bec6e0",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-background": "#d4e4fa",
+                    "surface-container-highest": "#273647",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary": "#283044",
+                    "secondary-container": "#eec200",
+                    "on-tertiary-container": "#738298",
+                    "on-tertiary": "#233144",
+                    "secondary": "#ffe083",
+                    "on-secondary-fixed": "#231b00",
+                    "inverse-on-surface": "#233143",
+                    "surface-dim": "#051424",
+                    "primary-container": "#0f172a",
+                    "inverse-primary": "#565e74"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "sm": "12px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl text-primary dark:text-primary docked full-width top-0 border-b border-white/5 shadow-md flex justify-between items-center px-gutter py-sm w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center overflow-hidden border border-secondary/20">
+<img alt="Driver Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a confident male logistics driver wearing a clean navy blue uniform. The lighting is soft and cinematic, emphasizing a clean and trustworthy professional appearance. The background is a slightly blurred modern office setting with cool blue tones and sleek architectural lines, perfectly matching a premium dark-mode UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHhZTODtlaQTK-jdbHigPkWaVs72ose1LyI_PD6BTAFMMgg_eonHH0LnlvhgzPbrHzqeBXrWrT4JXY1RjY2lLp4Wm4_bbW6mwi7V9KbIdjlXwEZEUoxbdfP_d8oJgQOzapTB11xE9Ar5qOMjbpfEjOiohArMFR1IiHjKR4X0o97Ezfd4IYLGAFZa2LJlseA7wToGTbjCXoX4wxrCo-rSkVCqx1f2Z3pEpKgGVMCOmSL5pQFQMALoDL3yy3Af-HC1pk-im41xJYwfc"/>
+</div>
+<span class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary">GoDriver</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="px-container-margin py-lg max-w-2xl mx-auto space-y-lg">
+<!-- Section Header -->
+<div class="flex flex-col gap-base">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">Vehicle Management</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage your active tow trucks and documents</p>
+</div>
+<!-- Active Truck Card -->
+<div class="glass-panel rounded-xl overflow-hidden shadow-xl animate-in fade-in slide-in-from-bottom-4 duration-500">
+<div class="relative h-48 w-full bg-surface-container-highest">
+<img alt="2021 Isuzu NRR Flatbed" class="w-full h-full object-cover" data-alt="A professional, high-angle shot of a vibrant yellow 2021 Isuzu NRR Flatbed tow truck parked on a clean, dark asphalt road. The scene is set during the blue hour, with the truck's chrome accents reflecting soft urban lights. The lighting is dramatic and commercial-grade, emphasizing the vehicle's sturdy build and safety features. The overall atmosphere is premium, energetic, and highly technical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC31Ww26bT-NSdtVMKfZevncurPWyDuW7RPnJLT87yoUttY1VgXwTVJO4xI3Z-jnpfeckKctIZ5_RTPACGzI6Dn_DgD4VehfSlWAYwEr3dvDH58rDjpiQAn7ESrIc4QvyRzYofjkVseXZRVzdQ1qAPGxGCrzD3QsJxADAnO268msnYVsR3h0urhY-GWrrPSdQNrrLvzQAaD0LTG_F1W8YQMebULRlveODqdpNYgAIcSCyjk6sn2MzjR2dDok0hTVgKnKVvBfIjBrKc"/>
+<div class="absolute top-4 right-4 bg-secondary text-on-secondary px-sm py-xs rounded-full flex items-center gap-xs shadow-lg">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-label-md">Active</span>
+</div>
+</div>
+<div class="p-lg space-y-md">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="text-title-lg font-title-lg text-secondary">2021 Isuzu NRR Flatbed</h2>
+<span class="text-label-md font-label-md text-on-surface-variant px-sm py-1 bg-surface-variant rounded-md mt-xs inline-block">ABC-123-XY</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md pt-base">
+<div class="flex flex-col gap-1">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Vehicle Type</span>
+<span class="text-body-md font-body-md text-on-surface">Flatbed Tow</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Color</span>
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<span class="text-body-md font-body-md text-on-surface">Yellow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Documents Section -->
+<div class="space-y-md">
+<h3 class="text-label-lg font-label-lg text-on-surface-variant px-base">Compliance Documents</h3>
+<div class="space-y-sm">
+<!-- Document Row 1 -->
+<div class="glass-panel p-md rounded-lg flex items-center justify-between hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface">Vehicle Insurance</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Expires: Dec 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-emerald-500/10 text-emerald-400 px-sm py-1 rounded-full border border-emerald-500/20">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-md font-label-md">Verified</span>
+</div>
+</div>
+<!-- Document Row 2 -->
+<div class="glass-panel p-md rounded-lg flex items-center justify-between hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface">Registration</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Confirmed</p>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-emerald-500/10 text-emerald-400 px-sm py-1 rounded-full border border-emerald-500/20">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-md font-label-md">Verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-md pt-md">
+<button class="w-full bg-secondary text-on-secondary font-bold py-md rounded-xl shadow-[0_0_20px_rgba(250,204,21,0.2)] active:scale-95 transition-transform flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                Add New Vehicle
+            </button>
+<button class="w-full border border-secondary text-secondary font-bold py-md rounded-xl bg-transparent hover:bg-secondary/5 transition-all active:scale-95 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="edit_document">edit_document</span>
+                Update Documents
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface/90 dark:bg-surface/90 backdrop-blur-xl text-secondary dark:text-secondary fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-base pb-safe rounded-t-xl border-t border-white/5 shadow-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="text-label-md font-label-md">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-label-md font-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-colors py-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<!-- Optional Visual Flare -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1] overflow-hidden opacity-20">
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary-container rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[10%] left-[-10%] w-[400px] h-[400px] bg-primary-container rounded-full blur-[100px]"></div>
+</div>
+<script>
+        // Simple micro-interaction for document cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

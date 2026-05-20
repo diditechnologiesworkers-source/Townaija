@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tow Naija - Customers &amp; Ride Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .sidebar-width { width: 260px; }
+        .ml-sidebar { margin-left: 260px; }
+        /* Custom scrollbar for high-density tables */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-surface-variant": "#4d4635",
+                "on-error": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed": "#001a42",
+                "on-secondary": "#ffffff",
+                "on-secondary-fixed": "#0e1c2d",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed-dim": "#adc6ff",
+                "primary-container": "#fcd34d",
+                "surface-container-highest": "#e0e3e5",
+                "tertiary-container": "#c7d7ff",
+                "on-secondary-container": "#556477",
+                "on-secondary-fixed-variant": "#3a485a",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed": "#ffe086",
+                "on-primary-fixed": "#231b00",
+                "error-container": "#ffdad6",
+                "outline-variant": "#d0c6ae",
+                "secondary-fixed-dim": "#b9c8de",
+                "inverse-surface": "#2d3133",
+                "surface-bright": "#f7f9fb",
+                "tertiary-fixed": "#d8e2ff",
+                "on-background": "#191c1e",
+                "secondary": "#515f72",
+                "background": "#f7f9fb",
+                "secondary-container": "#d2e1f7",
+                "error": "#ba1a1a",
+                "tertiary": "#005ac2",
+                "surface-tint": "#735c00",
+                "inverse-primary": "#eac33e",
+                "on-surface": "#191c1e",
+                "on-primary-container": "#715b00",
+                "surface-container": "#eceef0",
+                "on-primary": "#ffffff",
+                "inverse-on-surface": "#eff1f3",
+                "surface": "#f7f9fb",
+                "surface-variant": "#e0e3e5",
+                "surface-container-low": "#f2f4f6",
+                "on-tertiary-fixed-variant": "#004395",
+                "surface-container-high": "#e6e8ea",
+                "on-tertiary-container": "#0059c0",
+                "surface-dim": "#d8dadc",
+                "primary": "#735c00",
+                "primary-fixed-dim": "#eac33e",
+                "on-primary-fixed-variant": "#574500",
+                "secondary-fixed": "#d5e4fa",
+                "outline": "#7f7662"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+              },
+              "spacing": {
+                "sidebar-width": "260px",
+                "container-padding": "24px",
+                "gutter-md": "16px",
+                "table-cell-padding": "12px 16px",
+                "stack-sm": "8px"
+              },
+              "fontFamily": {
+                "body-md": ["Inter"],
+                "title-sm": ["Inter"],
+                "data-tabular": ["Inter"],
+                "label-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "display-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "data-tabular": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-40 bg-on-secondary-fixed flex flex-col border-r border-outline-variant/10">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<h1 class="text-white font-bold text-title-sm">Tow Naija</h1>
+<p class="text-on-secondary-container text-label-md">Admin Console</p>
+</div>
+</div>
+<nav class="flex-1 mt-4 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white hover:bg-on-secondary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white hover:bg-on-secondary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-lg text-label-lg">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white hover:bg-on-secondary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-lg text-label-lg">Drivers</span>
+</a>
+<!-- Active Tab: Customers -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-white border-l-4 border-primary-container rounded-r" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-lg text-label-lg">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant/70 hover:text-white hover:bg-on-secondary-fixed-variant transition-colors rounded" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Account &amp; Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant/70">
+<img alt="Guy Hawkins Admin Profile" class="w-8 h-8 rounded-full border border-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhASGuiY4TIRaAYsazzUhxtYfQVYBQB2brDBPZDjRXmhyqp2aysqp1zh_y0jVuulAN6PyWzSxU3i2qOArFh_9wbtB9qNIoGDbOLv_qpioqUEIizNS0v3Hd0JeCal2Ew86qnYE_gkomcdxR2xNWJKBOwGpFPsnQpfu-p7WcErhbXPst_iut_4p3_XOVuBjNCg5wZX5QKFcNW5zNQpiClH6ZG61jXdEOLQLb2mhwbTGni0axaKMQW4oJ1HtuUOm3CSaDfd1v171X0LA"/>
+<div class="overflow-hidden">
+<p class="text-white text-label-lg font-bold truncate">Guy Hawkins</p>
+<p class="text-on-secondary-container text-label-md truncate">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-[260px] h-screen overflow-y-auto flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 bg-background flex justify-between items-center h-16 px-container-padding border-b border-surface-container-highest">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/30 rounded focus:ring-2 focus:ring-primary-container/30 focus:border-primary transition-all outline-none text-body-md font-body-md" placeholder="Search customers, orders, or locations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-background"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-surface-container-highest">
+<span class="text-label-lg font-bold text-on-surface">Admin Panel</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Page Header -->
+<section class="p-container-padding space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Customers &amp; Ride Management</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Oversee real-time logistics, directory management, and ride lifecycles.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white border border-outline-variant/30 px-4 py-2 rounded text-label-lg font-label-lg flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="file_download">file_download</span>
+                        Export CSV
+                    </button>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded text-label-lg font-label-lg flex items-center gap-2 hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                        New Booking
+                    </button>
+</div>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-white border border-outline-variant/10 p-5 rounded-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+<span class="text-primary font-bold text-label-md">+12%</span>
+</div>
+<p class="text-label-lg text-on-surface-variant/70 uppercase tracking-wider">Active Rides</p>
+<h3 class="text-headline-md font-headline-md mt-1">42</h3>
+</div>
+<div class="bg-white border border-outline-variant/10 p-5 rounded-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<span class="text-tertiary font-bold text-label-md">+4</span>
+</div>
+<p class="text-label-lg text-on-surface-variant/70 uppercase tracking-wider">New Customers</p>
+<h3 class="text-headline-md font-headline-md mt-1">1,204</h3>
+</div>
+<div class="bg-white border border-outline-variant/10 p-5 rounded-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded bg-green-100 flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<span class="text-green-700 font-bold text-label-md">98%</span>
+</div>
+<p class="text-label-lg text-on-surface-variant/70 uppercase tracking-wider">Completion Rate</p>
+<h3 class="text-headline-md font-headline-md mt-1">384</h3>
+</div>
+<div class="bg-white border border-outline-variant/10 p-5 rounded-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded bg-red-100 flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</div>
+<span class="text-red-600 font-bold text-label-md">-2%</span>
+</div>
+<p class="text-label-lg text-on-surface-variant/70 uppercase tracking-wider">Cancellations</p>
+<h3 class="text-headline-md font-headline-md mt-1">12</h3>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-white border border-outline-variant/20 rounded-lg overflow-hidden flex flex-col">
+<!-- Filters Bar -->
+<div class="p-4 border-b border-outline-variant/10 flex flex-wrap gap-4 items-center justify-between bg-surface-container-lowest">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded-full bg-on-secondary-fixed text-white text-label-md">All Rides</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant text-label-md">Active</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant text-label-md">Completed</button>
+</div>
+<div class="flex gap-3">
+<select class="bg-white border border-outline-variant/30 rounded px-3 py-1.5 text-label-md outline-none">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>Today</option>
+</select>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/20">
+<th class="p-table-cell-padding text-left text-label-md font-bold uppercase text-on-surface-variant/80">Order ID</th>
+<th class="p-table-cell-padding text-left text-label-md font-bold uppercase text-on-surface-variant/80">Customer</th>
+<th class="p-table-cell-padding text-left text-label-md font-bold uppercase text-on-surface-variant/80">Driver</th>
+<th class="p-table-cell-padding text-left text-label-md font-bold uppercase text-on-surface-variant/80">Pickup &amp; Dropoff</th>
+<th class="p-table-cell-padding text-left text-label-md font-bold uppercase text-on-surface-variant/80">Status</th>
+<th class="p-table-cell-padding text-right text-label-md font-bold uppercase text-on-surface-variant/80">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-background transition-colors group">
+<td class="p-table-cell-padding text-data-tabular font-bold text-primary">#TN-9821</td>
+<td class="p-table-cell-padding">
+<div class="flex items-center gap-3">
+<img alt="Customer Avatar" class="w-8 h-8 rounded-full border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlqclWbJvQAPM6Rhxe9-5w1PYsuj9jk5CToO-ovSw9MBkZ2HqcX_n4V8_3EKW0t5dHdk6AxxnWFZpSMqgluC7tQ7UoR3mGM82gxKeX4E1qmnCZuosXxBXAf65YQOoEaJPWWiwVPYh2kNtfoRT4yvYoeS8dU_uFD6WKe_zcnozLADHSTfMVSahUtroF9n26z-9U9aD-fre5lles1f4IYwjG8Qj--YYMhJp__mzCyvgUyecsDEUdacUE51g_EF0Vet4cA5rapg1lHHY"/>
+<div>
+<p class="text-body-md font-bold text-on-surface leading-tight">Bessie Edwards</p>
+<p class="text-label-md text-on-surface-variant/60">+234 812 345 6789</p>
+</div>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-secondary-fixed" data-icon="steering_wheel">steering_wheel_heat</span>
+<span class="text-body-md">Musa Ibrahim</span>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="truncate max-w-[150px]">Lekki Phase 1, Lagos</span>
+</div>
+<div class="flex items-center gap-2 text-label-md">
+<span class="w-2 h-2 rounded-full bg-on-secondary-fixed"></span>
+<span class="truncate max-w-[150px]">Victoria Island, Lagos</span>
+</div>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<span class="px-2.5 py-0.5 rounded-full text-label-md font-bold bg-green-100 text-green-700 flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>
+                                        Completed
+                                    </span>
+</td>
+<td class="p-table-cell-padding text-right space-x-2">
+<button class="text-primary hover:underline text-label-md font-bold">View Details</button>
+<button class="text-on-surface-variant/40 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-background transition-colors group">
+<td class="p-table-cell-padding text-data-tabular font-bold text-primary">#TN-9822</td>
+<td class="p-table-cell-padding">
+<div class="flex items-center gap-3">
+<img alt="Customer Avatar" class="w-8 h-8 rounded-full border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqWmNUBgLdORbI5kEWXLiKG4xKYQ68CfylKyif8xYYVXeozxdlqnD6Gia3KrScE7KiSin0s0tF9fNta3Nvm28xRDUbWjyfDRx4hREgdUKwgO9xYI-kiEuJka4zh9kXKsmd0heOBjr_hieLtE_lJ8In8PAMkXhCwB2kl_V3PbRGonC9Z0LHaYKWOjeztCplj7dE2VDhb24IWYNR0SrYYEijZ85f21jwhD-rPp2j2glGUSPAKtKVJDyiR8821A45WGn17lgHPRhz8K8"/>
+<div>
+<p class="text-body-md font-bold text-on-surface leading-tight">Annette Murphy</p>
+<p class="text-label-md text-on-surface-variant/60">+234 901 222 3333</p>
+</div>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-secondary-fixed" data-icon="steering_wheel">steering_wheel_heat</span>
+<span class="text-body-md">Obi Tunde</span>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="truncate max-w-[150px]">Surulere, Lagos</span>
+</div>
+<div class="flex items-center gap-2 text-label-md">
+<span class="w-2 h-2 rounded-full bg-on-secondary-fixed"></span>
+<span class="truncate max-w-[150px]">Ikeja Airport, Lagos</span>
+</div>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<span class="px-2.5 py-0.5 rounded-full text-label-md font-bold bg-amber-100 text-amber-700 flex items-center w-fit gap-1 animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-700"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="p-table-cell-padding text-right space-x-2">
+<button class="bg-on-secondary-fixed text-white px-2 py-1 rounded text-label-md font-bold">Reassign</button>
+<button class="text-on-surface-variant/40 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-background transition-colors group">
+<td class="p-table-cell-padding text-data-tabular font-bold text-primary">#TN-9823</td>
+<td class="p-table-cell-padding">
+<div class="flex items-center gap-3">
+<img alt="Customer Avatar" class="w-8 h-8 rounded-full border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdyw_CqDeqWGCwVa9c4W8xrwLCZhKRMl7yuvB6yqzGpTFFQz6Wy0wfLeLcVjshz5Q19c1BSkj7jzKim3gEjVAzFkuwEvTJ47NkEJ6U63O2mPMsrPyaseI_hl_CwdkGDm8kQS8BeNmgFamF4ctRPvztnchOmb-zB8QU_xuVIs_6PviEwR6nJMgEpFkHXoaUU_FfLK_xXXQzZCsyYjWfGA9xZqJ1XyJAtyMJyTM-9QZ3L-I-R-sMD10WzydGCJBbm0Lbh4BYn6lR-DE"/>
+<div>
+<p class="text-body-md font-bold text-on-surface leading-tight">Cameron Williamson</p>
+<p class="text-label-md text-on-surface-variant/60">+234 808 111 0000</p>
+</div>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<span class="text-body-md text-on-surface-variant/40 italic">Not Assigned</span>
+</td>
+<td class="p-table-cell-padding">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="truncate max-w-[150px]">Ajah, Lagos</span>
+</div>
+<div class="flex items-center gap-2 text-label-md">
+<span class="w-2 h-2 rounded-full bg-on-secondary-fixed"></span>
+<span class="truncate max-w-[150px]">Epe Expressway</span>
+</div>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<span class="px-2.5 py-0.5 rounded-full text-label-md font-bold bg-red-100 text-red-700 flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-red-700"></span>
+                                        Cancelled
+                                    </span>
+</td>
+<td class="p-table-cell-padding text-right space-x-2">
+<button class="text-primary hover:underline text-label-md font-bold">View History</button>
+<button class="text-on-surface-variant/40 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Additional Placeholder Rows -->
+<tr class="hover:bg-background transition-colors group">
+<td class="p-table-cell-padding text-data-tabular font-bold text-primary">#TN-9824</td>
+<td class="p-table-cell-padding">
+<div class="flex items-center gap-3">
+<img alt="Customer Avatar" class="w-8 h-8 rounded-full border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBtyah93ztRrRAztlhYk3puHPjgIpXcBlFu13ynJ4wE6RbjIIxIr3TkM_TMtKxstYRoY-k_3ECf_bFeOlG66kPJB4r9HCa_KYkiowmqJtLjeNa-PgJ2AIAW1bdRdJSMruxC_g2s-8B-0bJerz1GGrhm2vnionXXrlX5HTPaF2ei8QMG7p8F5W9eCRp3DFc5PK04Uum1bxrhwSrzRb5Y8G0GkK-gASM3CKrdvYH5sSbU3fvLh7QcK7twT8zUtOTXXfb6Dz_sv67iuI"/>
+<div>
+<p class="text-body-md font-bold text-on-surface leading-tight">Jane Doe</p>
+<p class="text-label-md text-on-surface-variant/60">+234 812 000 1111</p>
+</div>
+</div>
+</td>
+<td class="p-table-cell-padding"><span class="text-body-md">Musa Ibrahim</span></td>
+<td class="p-table-cell-padding">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-label-md"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Yaba, Lagos</span></div>
+<div class="flex items-center gap-2 text-label-md"><span class="w-2 h-2 rounded-full bg-on-secondary-fixed"></span><span>Ebute Metta</span></div>
+</div>
+</td>
+<td class="p-table-cell-padding">
+<span class="px-2.5 py-0.5 rounded-full text-label-md font-bold bg-green-100 text-green-700 flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>
+                                        Completed
+                                    </span>
+</td>
+<td class="p-table-cell-padding text-right"><button class="text-primary hover:underline text-label-md font-bold">View Details</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant/10 flex items-center justify-between bg-surface-container-lowest">
+<p class="text-label-md text-on-surface-variant">Showing 1-10 of 1,204 customers</p>
+<div class="flex gap-2">
+<button class="p-1.5 rounded border border-outline-variant/30 text-on-surface-variant disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-bold text-label-md">1</button>
+<button class="px-3 py-1.5 rounded hover:bg-surface-container text-on-surface-variant text-label-md">2</button>
+<button class="px-3 py-1.5 rounded hover:bg-surface-container text-on-surface-variant text-label-md">3</button>
+<button class="p-1.5 rounded border border-outline-variant/30 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detailed Management Bento Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Customer Map/Location Insights -->
+<div class="lg:col-span-2 bg-white border border-outline-variant/10 rounded-lg overflow-hidden flex flex-col h-[400px]">
+<div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
+<h4 class="text-label-lg font-bold uppercase tracking-wider text-on-secondary-fixed">Live Fleet Density</h4>
+<span class="text-label-md text-on-surface-variant/60">Lagos Metropolitan Area</span>
+</div>
+<div class="flex-1 relative bg-surface-container">
+<img class="w-full h-full object-cover grayscale opacity-40" data-alt="A stylized professional map of Lagos city at night, showing intricate road networks and glowing heatmaps of logistics activity. The map uses a sophisticated monochromatic dark blue and charcoal palette with gold-tinted accents indicating high-density pickup zones. The visual style is technical, data-driven, and minimalist, suited for a high-end corporate logistics dashboard." data-location="Lagos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBArxTZa1g0gJFp_DjR1ZCHWtFTvIUSK2Xsg7Rheb-2bvdg3O-tlLxp2irDOOTdNuYMVWFsT8TWPF_tYeDaXmR9LkIKPC8fnVmaLUaGR7wBIAaMYfiJ9gm7wZyQZi3owCZ4PBsmQjjkqbxORMYyt9xJsxBu26uBAiuFE2DfIyzjan1le8RoBCTT55N2z-rt4s0TQEzCapUWsd70D4FJy2VSh7QjKsX7DqB6kGsJV-KtprAVJWQqbbdit3E56DqinjqARzjba-cy1MM"/>
+<!-- Simulated Map UI Elements -->
+<div class="absolute inset-0 p-6 pointer-events-none">
+<div class="bg-white/90 backdrop-blur-sm p-3 rounded shadow-lg w-48 pointer-events-auto border border-outline-variant/20">
+<p class="text-label-md font-bold text-on-surface">Mainland Hub</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="text-label-md">14 Drivers Active</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Feedback/Communications -->
+<div class="bg-white border border-outline-variant/10 rounded-lg flex flex-col p-6">
+<h4 class="text-label-lg font-bold uppercase tracking-wider text-on-secondary-fixed mb-6">Customer Support Loop</h4>
+<div class="space-y-6 flex-1">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<p class="text-body-sm font-bold">Ticket #901: Delay Query</p>
+<p class="text-label-md text-on-surface-variant leading-relaxed mt-1">Customer #TN-9822 requesting update on tow ETA. Driver stuck in traffic at Third Mainland Bridge.</p>
+<div class="flex gap-2 mt-3">
+<button class="bg-primary px-3 py-1 rounded text-white text-label-md">Reply</button>
+<button class="border border-outline-variant px-3 py-1 rounded text-label-md">View Chat</button>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/10 pt-6">
+<p class="text-label-lg font-bold mb-4">Quick Stats</p>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-label-md text-on-surface-variant">Avg. Wait Time</span>
+<span class="text-label-md font-bold">18m 42s</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 65%"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-label-md text-on-surface-variant">Satisfaction Score</span>
+<span class="text-label-md font-bold">4.8/5.0</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="mt-auto p-6 text-center text-label-md text-on-surface-variant/40">
+            © 2024 Tow Naija Logistics Framework. All Rights Reserved. Confidential Admin Access.
+        </footer>
+</main>
+<!-- FAB for quick context actions -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-50">
+<span class="material-symbols-outlined text-[28px]" data-icon="add_location">add_location</span>
+</button>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Potential expand or detail view logic
+                console.log('Row clicked');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary-container/30');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary-container/30');
+        });
+    </script>
+</body></html>

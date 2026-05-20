@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tow Naija - Admin Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#4d4635",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#0e1c2d",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "primary-container": "#fcd34d",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-container": "#c7d7ff",
+                        "on-secondary-container": "#556477",
+                        "on-secondary-fixed-variant": "#3a485a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ffe086",
+                        "on-primary-fixed": "#231b00",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d0c6ae",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "inverse-surface": "#2d3133",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-background": "#191c1e",
+                        "secondary": "#515f72",
+                        "background": "#f7f9fb",
+                        "secondary-container": "#d2e1f7",
+                        "error": "#ba1a1a",
+                        "tertiary": "#005ac2",
+                        "surface-tint": "#735c00",
+                        "inverse-primary": "#eac33e",
+                        "on-surface": "#191c1e",
+                        "on-primary-container": "#715b00",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#0059c0",
+                        "surface-dim": "#d8dadc",
+                        "primary": "#735c00",
+                        "primary-fixed-dim": "#eac33e",
+                        "on-primary-fixed-variant": "#574500",
+                        "secondary-fixed": "#d5e4fa",
+                        "outline": "#7f7662"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "container-padding": "24px",
+                        "gutter-md": "16px",
+                        "table-cell-padding": "12px 16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "data-tabular": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .login-canvas {
+            min-height: 100vh;
+            display: flex;
+        }
+        .hero-section {
+            flex: 1;
+            position: relative;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .hero-section {
+                display: block;
+            }
+        }
+        .form-section {
+            width: 100%;
+            max-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-color: #f7f9fb;
+        }
+        @media (min-width: 1024px) {
+            .form-section {
+                width: 500px;
+                max-width: 500px;
+            }
+        }
+        .input-focus-effect:focus-within {
+            border-color: #fcd34d;
+            box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<main class="login-canvas">
+<!-- Left Side: Brand Visual -->
+<section class="hero-section overflow-hidden">
+<div class="absolute inset-0 bg-on-secondary-fixed/40 z-10 flex flex-col justify-end p-16">
+<div class="max-w-lg">
+<h1 class="font-display-lg text-display-lg text-white mb-4">Efficient Logistics for the Modern Road.</h1>
+<p class="font-body-md text-body-md text-white/80 leading-relaxed">
+                        Manage your fleet, track driver performance, and streamline customer recovery operations with the Tow Naija Admin Console. Reliable. Fast. Integrated.
+                    </p>
+</div>
+</div>
+<img alt="Tow Truck on Road" class="absolute inset-0 w-full h-full object-cover" data-alt="A professional heavy-duty yellow tow truck driving along a modern, sun-drenched highway at golden hour. The lighting is warm and cinematic, emphasizing the powerful chrome details and industrial engineering of the vehicle. The overall aesthetic is clean, high-contrast, and technical, reflecting a high-performance logistics environment. Deep blacks and vibrant recovery yellows dominate the color palette, creating a sense of reliability and authoritative presence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrs09Sfad-CsrKr_pMliWvZVl1GdXYi8EBNqWpa_3_TD_BaaD7bKAKjl79MIU2JlAX9coksGgL4TeLeJBXzznOoby8HgmahZjsvWvjiMltXbNyrujxBsoi_uA5HAM_uI3jYBDcW8sSxwgvKhj43MWSyH87RLLLiAZ0F5b_rCv4TVIrggr17mUue8AYhSh7ufTT1523CtBeGn5vuizu-Bju3cUwG0lacreWT4GWltfTtXDOqH3BOx2pqSAOeFMjFsS4ndfOan9yioQ"/>
+</section>
+<!-- Right Side: Login Form -->
+<section class="form-section">
+<div class="w-full max-w-[400px]">
+<div class="mb-10">
+<div class="flex items-center gap-2 mb-8">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<span class="font-title-sm text-title-sm font-bold">Tow Naija</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter your credentials to access the console</p>
+</div>
+<form action="#" class="space-y-6" onsubmit="return false;">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider" for="email">Email Address</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]">mail</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 bg-white border border-outline-variant rounded text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary transition-all duration-200" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider" for="password">Password</label>
+<a class="text-label-md font-label-md text-primary hover:underline transition-all" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]">lock</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 bg-white border border-outline-variant rounded text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary transition-all duration-200" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="password-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Sign In Button -->
+<button class="w-full bg-primary-container text-on-primary-fixed py-3.5 px-4 rounded font-label-lg text-label-lg uppercase tracking-widest font-bold shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="submit">
+                        Sign In
+                        <span class="material-symbols-outlined text-[18px]">login</span>
+</button>
+<!-- Divider -->
+<div class="relative py-4">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-label-md font-label-md">
+<span class="bg-background px-4 text-on-surface-variant uppercase">Or continue with</span>
+</div>
+</div>
+<!-- Google Sign In -->
+<button class="w-full bg-white border border-outline-variant text-on-surface py-3 px-4 rounded font-label-lg text-label-lg font-semibold hover:bg-surface-container-low transition-colors flex items-center justify-center gap-3" type="button">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                        Sign in with Google
+                    </button>
+</form>
+<!-- Footer Links -->
+<div class="mt-12 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        © 2024 Tow Naija Logistics. All rights reserved. <br/>
+<a class="hover:text-primary underline" href="#">Privacy Policy</a> • <a class="hover:text-primary underline" href="#">Terms of Service</a>
+</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('password-toggle-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.innerText = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.innerText = 'visibility';
+            }
+        }
+
+        // Lightweight atmospheric hover effect for primary button
+        const btn = document.querySelector('button[type="submit"]');
+        if (btn) {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                btn.style.setProperty('--x', `${x}px`);
+                btn.style.setProperty('--y', `${y}px`);
+            });
+        }
+    </script>
+</body></html>
